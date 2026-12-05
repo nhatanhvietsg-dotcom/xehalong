@@ -1,0 +1,1 @@
+<?php get_header(); ?><section class="inner-hero"><div class="container"><h1>Không tìm thấy trang.</h1><p><a href="<?php echo esc_url(home_url('/')); ?>">Trở về trang chủ →</a></p></div></section><?php get_footer(); ?>

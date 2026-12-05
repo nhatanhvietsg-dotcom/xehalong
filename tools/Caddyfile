@@ -1,0 +1,14 @@
+{
+ admin off
+ auto_https off
+ frankenphp {
+  num_threads 2
+ }
+}
+:3000 {
+ root * /workspace/halong-journey/wordpress
+ @private path /wp-content/database/* /wp-config.php /.env /.git/*
+ respond @private 403
+ encode zstd br gzip
+ php_server
+}

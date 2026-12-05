@@ -1,0 +1,1 @@
+{"name":"halong-journey-qa","private":true,"scripts":{"test:e2e":"node qa/e2e.cjs","test:visual":"node qa/visual.cjs"},"devDependencies":{"@axe-core/playwright":"^4.11.0","lighthouse":"^13.0.0","playwright":"^1.58.0"}}

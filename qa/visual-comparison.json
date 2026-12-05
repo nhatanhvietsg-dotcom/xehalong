@@ -1,0 +1,540 @@
+[
+  {
+    "width": 1440,
+    "comparison": {
+      ".hero": {
+        "reference": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".hero h1": {
+        "reference": {
+          "x": 50,
+          "y": 189.828125,
+          "width": 1000,
+          "height": 330.84375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "106.56px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 50,
+          "y": 189.828125,
+          "width": 1000,
+          "height": 330.84375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "106.56px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".booking-wrap": {
+        "reference": {
+          "x": 50,
+          "y": 817,
+          "width": 1340,
+          "height": 132,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 50,
+          "y": 817,
+          "width": 1340,
+          "height": 132,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#about": {
+        "reference": {
+          "x": 0,
+          "y": 949,
+          "width": 1440,
+          "height": 1027.34375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 949,
+          "width": 1440,
+          "height": 1027.34375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#routes": {
+        "reference": {
+          "x": 0,
+          "y": 1976.34375,
+          "width": 1440,
+          "height": 1216.84375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px 145px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 1976.34375,
+          "width": 1440,
+          "height": 1216.84375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px 145px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".visual-feature": {
+        "reference": {
+          "x": 0,
+          "y": 3193.1875,
+          "width": 1440,
+          "height": 816.265625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 3193.1875,
+          "width": 1440,
+          "height": 816.265625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#gallery": {
+        "reference": {
+          "x": 0,
+          "y": 4009.453125,
+          "width": 1440,
+          "height": 964.59375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px 140px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 4009.453125,
+          "width": 1440,
+          "height": 964.59375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px 140px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".steps": {
+        "reference": {
+          "x": 0,
+          "y": 4974.046875,
+          "width": 1440,
+          "height": 697.59375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "105px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 4974.046875,
+          "width": 1440,
+          "height": 697.59375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "105px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".destination": {
+        "reference": {
+          "x": 0,
+          "y": 5671.640625,
+          "width": 1440,
+          "height": 600,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 5671.640625,
+          "width": 1440,
+          "height": 600,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#journal": {
+        "reference": {
+          "x": 0,
+          "y": 6271.640625,
+          "width": 1440,
+          "height": 942.28125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 6271.640625,
+          "width": 1440,
+          "height": 942.28125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "130px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".faq": {
+        "reference": {
+          "x": 0,
+          "y": 7213.921875,
+          "width": 1440,
+          "height": 620.046875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "110px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 7213.921875,
+          "width": 1440,
+          "height": 620.046875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "110px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".footer": {
+        "reference": {
+          "x": 0,
+          "y": 7833.96875,
+          "width": 1440,
+          "height": 440.0625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "78px 0px 28px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 7833.96875,
+          "width": 1440,
+          "height": 415.375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "78px 0px 28px"
+        },
+        "deltaY": 0,
+        "deltaHeight": -24.69
+      }
+    }
+  },
+  {
+    "width": 390,
+    "comparison": {
+      ".hero": {
+        "reference": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 780,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 780,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".hero h1": {
+        "reference": {
+          "x": 20,
+          "y": 123.796875,
+          "width": 350,
+          "height": 215.25,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "52px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 20,
+          "y": 123.796875,
+          "width": 350,
+          "height": 215.25,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "52px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      ".booking-wrap": {
+        "reference": {
+          "x": 20,
+          "y": 665,
+          "width": 350,
+          "height": 355.1875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 20,
+          "y": 665,
+          "width": 350,
+          "height": 355.1875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#about": {
+        "reference": {
+          "x": 0,
+          "y": 1020.1875,
+          "width": 390,
+          "height": 1387.125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 1020.1875,
+          "width": 390,
+          "height": 1387.125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": 0
+      },
+      "#routes": {
+        "reference": {
+          "x": 0,
+          "y": 2407.3125,
+          "width": 390,
+          "height": 1430.140625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 2407.3125,
+          "width": 390,
+          "height": 1418.140625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "deltaY": 0,
+        "deltaHeight": -12
+      },
+      ".visual-feature": {
+        "reference": {
+          "x": 0,
+          "y": 3837.453125,
+          "width": 390,
+          "height": 1119.875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 3825.453125,
+          "width": 390,
+          "height": 1119.875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      "#gallery": {
+        "reference": {
+          "x": 0,
+          "y": 4957.328125,
+          "width": 390,
+          "height": 944.265625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 4945.328125,
+          "width": 390,
+          "height": 944.265625,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      ".steps": {
+        "reference": {
+          "x": 0,
+          "y": 5901.59375,
+          "width": 390,
+          "height": 1058.25,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "105px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 5889.59375,
+          "width": 390,
+          "height": 1058.25,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "105px 0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      ".destination": {
+        "reference": {
+          "x": 0,
+          "y": 6959.84375,
+          "width": 390,
+          "height": 520,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 6947.84375,
+          "width": 390,
+          "height": 520,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      "#journal": {
+        "reference": {
+          "x": 0,
+          "y": 7479.84375,
+          "width": 390,
+          "height": 1871.328125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 7467.84375,
+          "width": 390,
+          "height": 1871.328125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "90px 0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      ".faq": {
+        "reference": {
+          "x": 0,
+          "y": 9351.171875,
+          "width": 390,
+          "height": 942.71875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "110px 0px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 9339.171875,
+          "width": 390,
+          "height": 942.71875,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "110px 0px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 0
+      },
+      ".footer": {
+        "reference": {
+          "x": 0,
+          "y": 10293.890625,
+          "width": 390,
+          "height": 894.28125,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "78px 0px 28px"
+        },
+        "actual": {
+          "x": 0,
+          "y": 10281.890625,
+          "width": 390,
+          "height": 944.484375,
+          "font": "\"DM Sans\", sans-serif",
+          "fontSize": "16px",
+          "padding": "78px 0px 45px"
+        },
+        "deltaY": -12,
+        "deltaHeight": 50.2
+      }
+    }
+  }
+]

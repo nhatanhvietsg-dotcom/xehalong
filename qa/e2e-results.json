@@ -1,0 +1,297 @@
+[
+  {
+    "name": "URL /",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /tuyen-xe/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /xe-ha-noi-ha-long/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /xe-ha-long-ha-noi/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /xe-noi-bai-ha-long/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /xe-ha-long-noi-bai/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /dat-ve/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /gioi-thieu/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /cam-nang/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /lien-he/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /diem-don-tra/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /chinh-sach-dat-ve/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "URL /chinh-sach-bao-mat/",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No hotlinked frontend resources",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Homepage no overflow 1440",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Homepage no overflow 1280",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Homepage no overflow 768",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Homepage no overflow 390",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Homepage no overflow 360",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Quick booking prefill",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Modal ESC and restore focus",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Reverse airport route prefill",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Dialog focus trap",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Gallery opens",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Gallery restores focus",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Detail route prefill",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Network failure retains input",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Success only after API response",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Booking page query prefill",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Server rejects same origin",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Tuyến không hợp lệ. Vui lòng chọn tuyến đang được hỗ trợ.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects unsupported route",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Tuyến không hợp lệ. Vui lòng chọn tuyến đang được hỗ trợ.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects past date",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Ngày đi phải từ hôm nay theo giờ Việt Nam.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects impossible date",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Ngày đi phải từ hôm nay theo giờ Việt Nam.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects invalid phone",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Vui lòng nhập số điện thoại di động Việt Nam hợp lệ.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects pax",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Số hành khách phải từ 1 đến 8.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects consent",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Cần đồng ý chính sách xử lý thông tin.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Server rejects honeypot",
+    "ok": true,
+    "detail": "{\"status\":400,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Không thể tiếp nhận yêu cầu.\",\"data\":{\"status\":400}}}"
+  },
+  {
+    "name": "Server rejects array injection",
+    "ok": true,
+    "detail": "{\"status\":422,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Dữ liệu không hợp lệ.\",\"data\":{\"status\":422}}}"
+  },
+  {
+    "name": "Invalid nonce rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Duplicate submission returns one code",
+    "ok": true,
+    "detail": "[{\"status\":409,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Yêu cầu đang được xử lý. Vui lòng thử lại.\",\"data\":{\"status\":409}}},{\"status\":201,\"body\":{\"received\":true,\"code\":\"HJ-1E4F4FEFFA32\",\"message\":\"Đã tiếp nhận yêu cầu. Nhân viên sẽ liên hệ xác nhận; đây chưa phải vé.\"}}]"
+  },
+  {
+    "name": "Idempotency retry returns same code",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /xe-ha-long-noi-bai/ 1440",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /dat-ve/ 1440",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /xe-ha-long-noi-bai/ 1280",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /dat-ve/ 1280",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /xe-ha-long-noi-bai/ 768",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /dat-ve/ 768",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /xe-ha-long-noi-bai/ 390",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /dat-ve/ 390",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /xe-ha-long-noi-bai/ 360",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No overflow /dat-ve/ 360",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Mobile submits real booking",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No uncaught frontend JS errors",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Lead type not public REST",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Lead REST endpoint absent",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Database not accessible over HTTP",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Anonymous redirected to login",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Staff can save status",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Staff cannot export PII",
+    "ok": true,
+    "detail": ""
+  }
+]

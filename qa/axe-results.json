@@ -1,0 +1,179 @@
+[
+  {
+    "path": "/",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": [
+          [
+            ".hero-actions > .btn-gold.btn[data-book=\"\"]"
+          ],
+          [
+            "label[for=\"from\"]"
+          ],
+          [
+            "label[for=\"to\"]"
+          ],
+          [
+            "label[for=\"date\"]"
+          ],
+          [
+            "label[for=\"passengers\"]"
+          ],
+          [
+            ".booking-sub"
+          ],
+          [
+            ".booking-sub > b"
+          ],
+          [
+            ".intro-copy > .gold.eyebrow"
+          ],
+          [
+            ".intro-list > div:nth-child(1) > small"
+          ],
+          [
+            ".intro-list > div:nth-child(2) > small"
+          ],
+          [
+            ".intro-list > div:nth-child(3) > small"
+          ],
+          [
+            "div:nth-child(4) > small"
+          ],
+          [
+            "#routeBook"
+          ],
+          [
+            ".feature-copy > .gold.eyebrow"
+          ],
+          [
+            "div:nth-child(1) > b"
+          ],
+          [
+            ".feature-points > div:nth-child(2) > b"
+          ],
+          [
+            "div:nth-child(3) > b"
+          ],
+          [
+            "#gallery > .container > .section-heading.reveal > div > .gold.eyebrow"
+          ],
+          [
+            ".container > .gold.eyebrow"
+          ],
+          [
+            ".step.reveal:nth-child(1) > span"
+          ],
+          [
+            ".step.reveal:nth-child(1) > p"
+          ],
+          [
+            ".step.reveal:nth-child(2) > span"
+          ],
+          [
+            ".step.reveal:nth-child(2) > p"
+          ],
+          [
+            ".step.reveal:nth-child(3) > span"
+          ],
+          [
+            ".step.reveal:nth-child(3) > p"
+          ],
+          [
+            "#journal > .container > .section-heading.reveal > div > .gold.eyebrow"
+          ],
+          [
+            ".blog-item.reveal:nth-child(1) > small"
+          ],
+          [
+            ".blog-item.reveal:nth-child(2) > small"
+          ],
+          [
+            ".blog-item.reveal:nth-child(3) > small"
+          ],
+          [
+            ".faq-grid > div:nth-child(1) > .gold.eyebrow"
+          ],
+          [
+            ".footer-col:nth-child(4) > .btn-gold.btn[data-book=\"\"]"
+          ],
+          [
+            ".mobile-bottom > button[data-book=\"\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/xe-ha-long-noi-bai/",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": [
+          [
+            "button[data-from=\"Hạ Long\"]"
+          ],
+          [
+            ".route-info > div:nth-child(1) > .gold.eyebrow"
+          ],
+          [
+            ".route-meta > div:nth-child(1) > .eyebrow"
+          ],
+          [
+            ".route-meta > div:nth-child(2) > .eyebrow"
+          ],
+          [
+            "div:nth-child(3) > .eyebrow"
+          ],
+          [
+            "div:nth-child(4) > .eyebrow"
+          ],
+          [
+            ".blog-item.reveal:nth-child(1) > small"
+          ],
+          [
+            ".blog-item.reveal:nth-child(2) > small"
+          ],
+          [
+            ".blog-item.reveal:nth-child(3) > small"
+          ],
+          [
+            ".footer-col:nth-child(4) > .btn-gold.btn[data-book=\"\"]"
+          ],
+          [
+            ".mobile-bottom > button[data-book=\"\"]"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/dat-ve/",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "nodes": [
+          [
+            "#bookingFormContent > .eyebrow.gold"
+          ],
+          [
+            ".fine"
+          ],
+          [
+            ".footer-col:nth-child(4) > .btn-gold.btn[data-book=\"\"]"
+          ],
+          [
+            ".mobile-bottom > button[data-book=\"\"]"
+          ]
+        ]
+      }
+    ]
+  }
+]

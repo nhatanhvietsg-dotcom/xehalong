@@ -1,0 +1,78 @@
+[
+    {
+        "name": "Real database record for UI request",
+        "ok": true
+    },
+    {
+        "name": "Phone persisted privately",
+        "ok": true
+    },
+    {
+        "name": "Consent timestamp stored",
+        "ok": true
+    },
+    {
+        "name": "Staff status persisted",
+        "ok": true
+    },
+    {
+        "name": "Status audit has actor and transition",
+        "ok": true
+    },
+    {
+        "name": "Mail failure keeps lead",
+        "ok": true
+    },
+    {
+        "name": "Mail retry queued",
+        "ok": true
+    },
+    {
+        "name": "SMTP retry accepted",
+        "ok": true
+    },
+    {
+        "name": "Retry count persisted",
+        "ok": true
+    },
+    {
+        "name": "Email excludes customer phone",
+        "ok": true
+    },
+    {
+        "name": "Email excludes customer phone",
+        "ok": true
+    },
+    {
+        "name": "Actual SMTP sink received request notification",
+        "ok": true
+    },
+    {
+        "name": "Rate request 1",
+        "ok": true
+    },
+    {
+        "name": "Rate request 2",
+        "ok": true
+    },
+    {
+        "name": "Rate request 3",
+        "ok": true
+    },
+    {
+        "name": "Rate request 4",
+        "ok": true
+    },
+    {
+        "name": "Rate request 5",
+        "ok": true
+    },
+    {
+        "name": "Rate request 6",
+        "ok": true
+    },
+    {
+        "name": "Rate request 7",
+        "ok": true
+    }
+]

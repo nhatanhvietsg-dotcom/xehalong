@@ -1,0 +1,74 @@
+{
+  "images": [
+    {
+      "key": "hero",
+      "source": "https://static.vinwonders.com/production/Da-Nang-to-Ha-Long-Bay.jpg",
+      "positions": [
+        "Hero background",
+        "route 1",
+        "gallery 3",
+        "journal 1",
+        "modal"
+      ],
+      "rights": "UNVERIFIED: URL is not proof of permission",
+      "staging": "assets/images/hero.svg",
+      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+    },
+    {
+      "key": "vehicle",
+      "source": "https://static.vexere.com/production/images/1752832692896.jpeg",
+      "positions": [
+        "intro",
+        "route 2",
+        "journal 2"
+      ],
+      "rights": "UNVERIFIED: URL is not proof of permission",
+      "staging": "assets/images/vehicle.svg",
+      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+    },
+    {
+      "key": "cabin",
+      "source": "https://file3.qdnd.vn/data/images/0/2025/07/14/upload_2183/img_9793.jpg?dpi=150&quality=100&w=870",
+      "positions": [
+        "experience",
+        "gallery 2"
+      ],
+      "rights": "UNVERIFIED: URL is not proof of permission",
+      "staging": "assets/images/cabin.svg",
+      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+    },
+    {
+      "key": "fleet",
+      "source": "https://vexekhachvn.com/uploads/news/2026_03/xe-ha-long-star-limousine-ha-noi-quang-ninh-5.png",
+      "positions": [
+        "gallery 1",
+        "route 3"
+      ],
+      "rights": "UNVERIFIED: URL is not proof of permission",
+      "staging": "assets/images/fleet.svg",
+      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+    },
+    {
+      "key": "destination",
+      "source": "https://media.eoding.com/media/travelagent/148/imagecontent/overview_2_z9aIw1m.jpg",
+      "positions": [
+        "destination",
+        "route 4",
+        "journal 3"
+      ],
+      "rights": "UNVERIFIED: URL is not proof of permission",
+      "staging": "assets/images/destination.svg",
+      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+    }
+  ],
+  "fonts": {
+    "families": [
+      "DM Sans",
+      "Manrope",
+      "Playfair Display"
+    ],
+    "source": "https://github.com/google/fonts",
+    "license": "SIL OFL 1.1 — included in assets/fonts/*-OFL.txt",
+    "hosting": "local woff2; no Google Fonts network requests"
+  }
+}
