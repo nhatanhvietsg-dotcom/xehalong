@@ -13,7 +13,7 @@ foreach($assets as $key=>[$alt,$source,$rights]){
  update_post_meta($id,'_wp_attachment_image_alt',$alt);update_post_meta($id,'_hj_asset_key',$key);update_post_meta($id,'_hj_source',$source);update_post_meta($id,'_hj_rights',$rights);$ids[$key]=$id;
 }
 update_option('hj_settings',array_merge(get_option('hj_settings',[]),$ids));
-$map=['xe-ha-noi-ha-long'=>'hero','xe-ha-long-ha-noi'=>'vehicle','xe-noi-bai-ha-long'=>'fleet','xe-ha-long-noi-bai'=>'destination'];
+$map=get_option('hj_service_first_version')?['xe-ha-noi-ha-long'=>'vehicle','xe-ha-long-ha-noi'=>'cabin','xe-noi-bai-ha-long'=>'fleet','xe-ha-long-noi-bai'=>'fleet']:['xe-ha-noi-ha-long'=>'hero','xe-ha-long-ha-noi'=>'vehicle','xe-noi-bai-ha-long'=>'fleet','xe-ha-long-noi-bai'=>'destination'];
 foreach($map as $slug=>$key){$post=get_page_by_path($slug,OBJECT,'route');if(!$post)continue;set_post_thumbnail($post->ID,$ids[$key]);update_post_meta($post->ID,'_hj_gallery',implode(',',[$ids['vehicle'],$ids['fleet'],$ids['cabin']]));}
 foreach(['di-ha-long-tu-ha-noi'=>'hero','chuan-bi-dat-limousine'=>'vehicle','chuan-bi-chuyen-di-ha-long'=>'destination'] as $slug=>$key){$post=get_page_by_path($slug,OBJECT,'post');if($post)set_post_thumbnail($post->ID,$ids[$key]);}
 $home=get_post(get_option('page_on_front'));if($home)wp_update_post(['ID'=>$home->ID,'post_content'=>str_replace('Ảnh xe tham khảo','Ảnh chính thức',$home->post_content)]);

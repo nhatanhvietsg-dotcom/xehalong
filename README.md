@@ -2,6 +2,11 @@
 
 Custom theme PHP bám theo HTML V3 đã duyệt. `preview/` là **bản xem giao diện tĩnh**, không tiếp nhận yêu cầu và không có CMS. Hệ thống đặt vé thật chạy trong WordPress tại `theme/halong-journey`.
 
+## Refactor service-first
+Yêu cầu mới chuyển trọng tâm sang dịch vụ Limousine. Sau seed và import ảnh, chạy `wp eval-file tools/refactor-service-first.php --path=/path/to/wordpress` một lần để cập nhật nội dung trang chủ, giá/lịch tham khảo, hotline và 5 bài cẩm nang dịch vụ. Migration giữ nguyên lead cũ. Xem `docs/REFACTOR-SERVICE-FIRST-AUDIT.md` và `docs/SERVICE-DATA-SOURCES.md`.
+
+Form có giờ mong muốn, điểm đón, điểm trả và ghi chú riêng; trạng thái ban đầu **Chờ xác nhận**. Giờ mong muốn và địa chỉ có thể để trống để nhân viên tư vấn, giúp tương thích client cũ; dữ liệu được gửi phải qua kiểm tra định dạng/giới hạn. Website không tự chốt lịch, giá hoặc chỗ.
+
 ## Trạng thái bàn giao
 - Trang chủ giữ markup/CSS V3; tuyến archive/detail, đặt vé, giới thiệu, cẩm nang/bài viết, liên hệ, điểm đón trả, chính sách.
 - CMS native: tuyến, giá/lịch đã xác nhận, ảnh Media Library, bài viết, nội dung trang chủ, options thương hiệu/liên hệ/email.

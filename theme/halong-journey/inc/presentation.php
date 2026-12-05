@@ -3,7 +3,7 @@ if (!defined('ABSPATH')) exit;
 function hj_phone_url(){return hj_option('hotline')?'tel:'.preg_replace('/[^+0-9]/','',hj_option('hotline')):home_url('/lien-he/');}
 function hj_asset($key){$id=absint(hj_option($key));return $id&&wp_attachment_is_image($id)?wp_get_attachment_image_url($id,'full'):get_theme_file_uri('/assets/images/'.$key.'.webp');}
 function hj_routes_data(){
- $data=[];foreach(get_posts(['post_type'=>'route','posts_per_page'=>100,'orderby'=>['menu_order'=>'ASC','ID'=>'ASC']]) as $p){$meta=fn($k)=>get_post_meta($p->ID,'_hj_'.$k,true);$data[]=['id'=>$p->ID,'slug'=>$p->post_name,'url'=>get_permalink($p),'from'=>$meta('origin'),'to'=>$meta('destination'),'name'=>$p->post_title,'desc'=>$p->post_excerpt,'duration'=>$meta('duration')?:'Cần xác nhận','price'=>$meta('price')?:'Cần xác nhận','vehicle'=>$meta('vehicle')?:'Cần xác nhận','img'=>get_the_post_thumbnail_url($p,'large')?:hj_asset('hero'),'alt'=>get_post_meta(get_post_thumbnail_id($p),'_wp_attachment_image_alt',true)?:$p->post_title];}return $data;
+ $data=[];foreach(get_posts(['post_type'=>'route','posts_per_page'=>100,'orderby'=>['menu_order'=>'ASC','ID'=>'ASC']]) as $p){$meta=fn($k)=>get_post_meta($p->ID,'_hj_'.$k,true);$data[]=['id'=>$p->ID,'slug'=>$p->post_name,'url'=>get_permalink($p),'from'=>$meta('origin'),'to'=>$meta('destination'),'name'=>$p->post_title,'desc'=>$p->post_excerpt,'duration'=>$meta('duration')?:'Cần xác nhận','price'=>$meta('price')?:'Cần xác nhận','frequency'=>$meta('frequency')?:'Nhân viên xác nhận','vehicle'=>$meta('vehicle')?:'Cần xác nhận','img'=>get_the_post_thumbnail_url($p,'large')?:hj_asset('hero'),'alt'=>get_post_meta(get_post_thumbnail_id($p),'_wp_attachment_image_alt',true)?:$p->post_title];}return $data;
 }
 function hj_render_home($content){
  $content=preg_replace_callback('/\{\{asset:(\w+)\}\}/',fn($m)=>esc_url(hj_asset($m[1])),$content);
@@ -13,12 +13,29 @@ function hj_render_home($content){
  return do_shortcode($content);
 }
 function hj_route_showcase(){
- $routes=hj_routes_data();if(!$routes){echo '<p>Thông tin tuyến đang được cập nhật.</p>';return;}$r=$routes[0];
- echo '<div class="route-tabs" role="tablist" aria-label="Chọn tuyến xe">';foreach($routes as $i=>$v)echo '<button id="routeTab'.$i.'" class="route-tab '.($i===0?'active':'').'" data-route="'.$i.'" role="tab" aria-controls="routePanel" tabindex="'.($i===0?'0':'-1').'" aria-selected="'.($i===0?'true':'false').'">'.esc_html(sprintf('%02d. %s → %s',$i+1,$v['from'],$v['to'])).'</button>';echo '</div>';
- echo '<div class="route-showcase reveal" id="routePanel" role="tabpanel" aria-labelledby="routeTab0"><div class="route-image"><img id="routeImg" loading="lazy" width="900" height="700" src="'.esc_url($r['img']).'" alt="'.esc_attr($r['alt']).'"><span class="route-photo-index" id="routeIndex">01 — DISCOVER</span></div><div class="route-data"><div class="eyebrow" id="routeEyebrow">POPULAR ROUTE / 01</div><h3><a id="routeName" href="'.esc_url($r['url']).'">'.esc_html($r['from']).'<br>→ '.esc_html($r['to']).'</a></h3><p id="routeDescription">'.esc_html($r['desc']).'</p><div class="route-meta"><div><span class="eyebrow">Thời gian tham khảo</span><strong id="routeDuration">'.esc_html($r['duration']).'</strong></div><div><span class="eyebrow">Loại xe</span><strong id="routeVehicle">'.esc_html($r['vehicle']).'</strong></div><div><span class="eyebrow">Giá công bố</span><strong id="routePrice">'.esc_html($r['price']).'</strong></div><div><span class="eyebrow">Xác nhận đặt vé</span><strong>Nhân viên liên hệ</strong></div></div><button class="btn btn-gold" id="routeBook">Yêu cầu đặt vé <span class="arrow">↗</span></button></div></div>';
+ $routes=hj_routes_data();if(!$routes){echo '<p>Thông tin tuyến đang được cập nhật.</p>';return;}
+ get_template_part('template-parts/route-showcase',null,['routes'=>$routes]);
+ hj_route_comparison($routes);
 }
+function hj_route_comparison($routes=null){get_template_part('template-parts/route-comparison',null,['routes'=>$routes??hj_routes_data()]);}
+add_shortcode('hj_service_facts',function(){ob_start(); ?>
+<dl class="hero-facts"><div><dt>Tuyến xe</dt><dd>Hà Nội ↔ Hạ Long</dd></div><div><dt>Thời gian tham khảo</dt><dd><?php echo esc_html(hj_option('hero_duration','Nhân viên xác nhận')); ?></dd></div><div><dt>Giá vé tham khảo</dt><dd><?php echo esc_html(hj_option('hero_price','Nhân viên xác nhận')); ?></dd></div><div><dt>Hotline</dt><dd><a href="<?php echo esc_url(hj_phone_url()); ?>"><?php echo esc_html(hj_option('hotline','Liên hệ đặt vé')); ?></a></dd></div></dl>
+<?php return ob_get_clean();});
 add_shortcode('hj_routes',function(){ob_start();hj_route_showcase();return ob_get_clean();});
-function hj_journal(){echo '<div class="blog-grid">';foreach(get_posts(['posts_per_page'=>3]) as $post){echo '<a class="blog-item reveal" href="'.esc_url(get_permalink($post)).'"><div class="blog-photo">';if(has_post_thumbnail($post))echo get_the_post_thumbnail($post,'large',['loading'=>'lazy']);else echo '<img loading="lazy" width="640" height="400" src="'.esc_url(hj_asset('destination')).'" alt="Hoàng hôn trên Vịnh Hạ Long">';echo '</div><small>CẨM NANG · HẠ LONG</small><h3>'.esc_html($post->post_title).'</h3><p>'.esc_html(get_the_excerpt($post)).'</p></a>';}echo '</div>';}
+function hj_journal(){echo '<div class="blog-grid">';foreach(get_posts(['posts_per_page'=>3]) as $post){echo '<a class="blog-item reveal" href="'.esc_url(get_permalink($post)).'"><div class="blog-photo">';if(has_post_thumbnail($post))echo get_the_post_thumbnail($post,'large',['loading'=>'lazy']);else echo '<img loading="lazy" width="640" height="400" src="'.esc_url(hj_asset('destination')).'" alt="Hoàng hôn trên Vịnh Hạ Long">';echo '</div><small>THÔNG TIN TUYẾN XE · ĐẶT VÉ</small><h3>'.esc_html($post->post_title).'</h3><p>'.esc_html(get_the_excerpt($post)).'</p></a>';}echo '</div>';}
 add_shortcode('hj_journal',function(){ob_start();hj_journal();return ob_get_clean();});
 function hj_breadcrumb(){echo '<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="'.esc_url(home_url('/')).'">Trang chủ</a> / ';if(is_singular('route'))echo '<a href="'.esc_url(home_url('/tuyen-xe/')).'">Tuyến xe</a> / ';echo esc_html(is_archive()?post_type_archive_title('',false):get_the_title()).'</nav>';}
-add_action('wp_head',function(){if(!is_singular())return;$id=get_queried_object_id();$items=[['@type'=>'ListItem','position'=>1,'name'=>'Trang chủ','item'=>home_url('/')],['@type'=>'ListItem','position'=>2,'name'=>get_the_title($id),'item'=>get_permalink($id)]];$graph=[['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$items]];if(is_singular('post'))$graph[]=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>get_the_title($id),'datePublished'=>get_the_date('c',$id),'dateModified'=>get_the_modified_date('c',$id),'mainEntityOfPage'=>get_permalink($id),'author'=>['@type'=>'Person','name'=>get_the_author_meta('display_name',get_post_field('post_author',$id))]];foreach($graph as $data)echo '<script type="application/ld+json">'.wp_json_encode($data,JSON_UNESCAPED_UNICODE|JSON_HEX_TAG).'</script>';});
+add_action('wp_head',function(){
+ if(!is_singular()||is_front_page())return;
+ $id=get_queried_object_id();$items=[['@type'=>'ListItem','position'=>1,'name'=>'Trang chủ','item'=>home_url('/')]];
+ if(is_singular('route'))$items[]=['@type'=>'ListItem','position'=>2,'name'=>'Tuyến xe & Giá vé','item'=>home_url('/tuyen-xe/')];
+ if(is_singular('post'))$items[]=['@type'=>'ListItem','position'=>2,'name'=>'Cẩm nang di chuyển','item'=>home_url('/cam-nang/')];
+ $items[]=['@type'=>'ListItem','position'=>count($items)+1,'name'=>get_the_title($id),'item'=>get_permalink($id)];
+ $graph=[['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$items]];
+ if(is_singular('post')){
+  $article=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>get_the_title($id),'datePublished'=>get_the_date('c',$id),'dateModified'=>get_the_modified_date('c',$id),'mainEntityOfPage'=>get_permalink($id)];
+  $author=get_the_author_meta('display_name',get_post_field('post_author',$id));if($author)$article['author']=['@type'=>'Person','name'=>$author];
+  if(has_post_thumbnail($id))$article['image']=get_the_post_thumbnail_url($id,'full');$graph[]=$article;
+ }
+ foreach($graph as $data)echo '<script type="application/ld+json">'.wp_json_encode($data,JSON_UNESCAPED_UNICODE|JSON_HEX_TAG).'</script>';
+});

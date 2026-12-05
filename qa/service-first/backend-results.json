@@ -1,0 +1,50 @@
+[
+    {
+        "name": "One DB record for real API submission",
+        "ok": true
+    },
+    {
+        "name": "Persisted travel_time",
+        "ok": true
+    },
+    {
+        "name": "Persisted pickup_address",
+        "ok": true
+    },
+    {
+        "name": "Persisted dropoff_address",
+        "ok": true
+    },
+    {
+        "name": "Persisted status",
+        "ok": true
+    },
+    {
+        "name": "New status maps to waiting",
+        "ok": true
+    },
+    {
+        "name": "Staff can edit new fields",
+        "ok": true
+    },
+    {
+        "name": "Notification queued or attempted",
+        "ok": true
+    },
+    {
+        "name": "SMTP notification accepted",
+        "ok": true
+    },
+    {
+        "name": "Email excludes pickup\/dropoff\/phone",
+        "ok": true
+    },
+    {
+        "name": "Email excludes pickup\/dropoff\/phone",
+        "ok": true
+    },
+    {
+        "name": "Notification arrived at local SMTP sink",
+        "ok": true
+    }
+]

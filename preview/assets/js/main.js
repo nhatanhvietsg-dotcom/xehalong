@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+if(HJ.preview)HJ.today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const routes=HJ.routes || []; let selected=0, returnFocus=null, activeDialog=null, pending=false, requestId=crypto.randomUUID();
 const field=(key)=>$('#lead'+key);
 function setValue(key,value){if(field(key)&&value!==undefined)field(key).value=String(value);}
@@ -10,12 +11,13 @@ const locations=[...new Set(routes.flatMap(r=>[r.from,r.to]))];
 for(const selector of ['#from','#to','#leadFrom','#leadTo']){const el=$(selector);if(!el||!locations.length)continue;const old=el.value;el.replaceChildren(...locations.map(v=>new Option(v,v)));if(locations.includes(old))el.value=old;}
 for(const id of ['#date','#leadDate']){if($(id)){$(id).min=HJ.today;$(id).value=HJ.today;}}
 const params=new URLSearchParams(location.search);
-if(!$('#bookingModal')){setValue('From',params.get('from')||defaultRoute.from);setValue('To',params.get('to')||defaultRoute.to);}
+if(!$('#bookingModal')){setValue('From',params.get('from')||defaultRoute.from);setValue('To',params.get('to')||defaultRoute.to);setValue('Time',params.get('time')||'');}
 function chooseRoute(i){const r=routes[i];if(!r)return;selected=i;$$('.route-tab').forEach((b,n)=>{b.classList.toggle('active',n===i);b.setAttribute('aria-selected',String(n===i));b.tabIndex=n===i?0:-1;});
  const img=$('#routeImg');if(img){img.src=r.img;img.alt=r.alt;img.removeAttribute('srcset');}
- const text={routeDescription:r.desc,routeDuration:r.duration,routePrice:r.price,routeVehicle:r.vehicle,routeIndex:String(i+1).padStart(2,'0')+' — DISCOVER',routeEyebrow:'POPULAR ROUTE / '+String(i+1).padStart(2,'0')};
+ const text={routeDescription:r.desc,routeDuration:r.duration,routePrice:r.price,routeVehicle:r.vehicle,routeFrequency:r.frequency,routeIndex:String(i+1).padStart(2,'0')+' — TUYẾN XE',routeEyebrow:'LIMOUSINE / '+String(i+1).padStart(2,'0')};
  Object.entries(text).forEach(([id,v])=>{if($('#'+id))$('#'+id).textContent=v;});
  if($('#routeName')){$('#routeName').replaceChildren(document.createTextNode(r.from),document.createElement('br'),document.createTextNode('→ '+r.to));$('#routeName').href=r.url;}
+ if($('#routeDetail'))$('#routeDetail').href=r.url;
  $('#routePanel')?.setAttribute('aria-labelledby','routeTab'+i);
 }
 $$('.route-tab').forEach((b,i)=>{b.addEventListener('click',()=>chooseRoute(i));b.addEventListener('keydown',e=>{let next=i;if(e.key==='ArrowRight')next=(i+1)%routes.length;else if(e.key==='ArrowLeft')next=(i+routes.length-1)%routes.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=routes.length-1;else return;e.preventDefault();chooseRoute(next);$$('.route-tab')[next].focus();});});
@@ -23,9 +25,9 @@ const focusables=el=>[...el.querySelectorAll('a[href],button:not([disabled]),inp
 function showDialog(el){returnFocus=document.activeElement;activeDialog=el;el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';for(const node of document.body.children){if(node!==el&&!node.contains(el)&&!['SCRIPT','STYLE','LINK'].includes(node.tagName)){node.dataset.hjInert=node.inert?'1':'0';node.inert=true;}}requestAnimationFrame(()=>focusables(el)[0]?.focus());}
 function closeDialog(){if(!activeDialog)return;activeDialog.classList.remove('open');activeDialog.setAttribute('aria-hidden','true');activeDialog=null;document.body.style.overflow='';$$('[data-hj-inert]').forEach(el=>{el.inert=el.dataset.hjInert==='1';delete el.dataset.hjInert;});returnFocus?.focus();}
 function resetSuccess(){if(pending)return;$('#bookingFormContent').style.display='block';$('#leadSuccess').style.display='none';$('#formError').textContent='';}
-function openBooking(prefill={}){if(pending)return;resetSuccess();setValue('From',prefill.from||$('#from')?.value||defaultRoute.from);setValue('To',prefill.to||$('#to')?.value||defaultRoute.to);setValue('Date',prefill.date||$('#date')?.value||HJ.today);setValue('Pax',prefill.pax||$('#passengers')?.value||1);
+function openBooking(prefill={}){if(pending)return;resetSuccess();setValue('From',prefill.from||$('#from')?.value||defaultRoute.from);setValue('To',prefill.to||$('#to')?.value||defaultRoute.to);setValue('Date',prefill.date||$('#date')?.value||HJ.today);setValue('Pax',prefill.pax||$('#passengers')?.value||1);setValue('Time',prefill.time||$('#time')?.value||'');
  if($('#bookingModal')){showDialog($('#bookingModal'));requestAnimationFrame(()=>field('Name').focus());}else{$('#leadForm')?.scrollIntoView({block:'center',behavior:'smooth'});field('Name')?.focus();}}
-$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{const detail=$('[data-from]');openBooking({from:b.dataset.from||detail?.dataset.from,to:b.dataset.to||detail?.dataset.to});}));
+$$('[data-book]').forEach(b=>b.addEventListener('click',()=>{const detail=$('.inner-hero [data-from]');openBooking({from:b.dataset.from||detail?.dataset.from,to:b.dataset.to||detail?.dataset.to});}));
 $('#routeBook')?.addEventListener('click',()=>openBooking(routes[selected]));
 $('#quickBooking')?.addEventListener('submit',e=>{e.preventDefault();if(!routes.some(r=>r.from===$('#from').value&&r.to===$('#to').value)){alert('Vui lòng chọn tuyến được hỗ trợ, điểm đi và điểm đến khác nhau.');return;}openBooking();});
 $('#closeModal')?.addEventListener('click',closeDialog);
@@ -37,11 +39,11 @@ $('#leadForm')?.addEventListener('submit',async e=>{
  if(HJ.preview){err.textContent='Bản xem giao diện tĩnh: chưa tiếp nhận yêu cầu. Chức năng lưu và thông báo nhân viên nằm trong bản WordPress.';return;}
  if(!routes.some(r=>r.from===field('From').value&&r.to===field('To').value)){err.textContent='Vui lòng chọn tuyến được hỗ trợ.';return;}
  if(field('Date').value<HJ.today){err.textContent='Ngày đi phải từ hôm nay theo giờ Việt Nam.';return;}
- const payload={name:field('Name').value.trim(),phone:field('Phone').value.trim(),from:field('From').value,to:field('To').value,date:field('Date').value,pax:Number(field('Pax').value),notes:field('Notes').value,consent:$('#leadConsent').checked,website:$('#leadForm [name="website"]').value,source:location.origin+location.pathname,request_id:requestId};
+ const payload={name:field('Name').value.trim(),phone:field('Phone').value.trim(),from:field('From').value,to:field('To').value,date:field('Date').value,time:field('Time').value,pickup:field('Pickup').value.trim(),dropoff:field('Dropoff').value.trim(),pax:Number(field('Pax').value),notes:field('Notes').value,consent:$('#leadConsent').checked,website:$('#leadForm [name="website"]').value,source:location.origin+location.pathname,request_id:requestId};
  ['utm_source','utm_medium','utm_campaign'].forEach(k=>payload[k]=params.get(k)||'');
  const button=e.target.querySelector('[type="submit"]');pending=true;button.disabled=true;const previous=button.textContent;button.textContent='Đang gửi yêu cầu…';
  try{const response=await fetch(HJ.endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-HJ-Nonce':HJ.nonce},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.received||!data.code)throw new Error(data.message||'Chưa lưu được yêu cầu. Vui lòng thử lại.');
- $('#bookingFormContent').style.display='none';$('#leadSuccess').style.display='block';$('#successSummary').textContent='Đã tiếp nhận yêu cầu #'+data.code+'. Nhân viên sẽ liên hệ xác nhận.';$('#leadSuccess').tabIndex=-1;$('#leadSuccess').focus();requestId=crypto.randomUUID();
+ $('#bookingFormContent').style.display='none';$('#leadSuccess').style.display='block';$('#successSummary').textContent='Đã tiếp nhận yêu cầu #'+data.code+'. Trạng thái: Chờ xác nhận. Nhân viên sẽ liên hệ xác nhận lịch xe, giá và điểm đón trả.';$('#leadSuccess').tabIndex=-1;$('#leadSuccess').focus();requestId=crypto.randomUUID();
  }catch(error){err.textContent=error instanceof TypeError?'Không kết nối được máy chủ. Thông tin vẫn được giữ, vui lòng thử lại.':error.message;err.scrollIntoView({block:'nearest'});}
  finally{pending=false;button.disabled=false;button.textContent=previous;}
 });

@@ -197,7 +197,7 @@
   {
     "name": "Duplicate submission returns one code",
     "ok": true,
-    "detail": "[{\"status\":409,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Yêu cầu đang được xử lý. Vui lòng thử lại.\",\"data\":{\"status\":409}}},{\"status\":201,\"body\":{\"received\":true,\"code\":\"HJ-1E4F4FEFFA32\",\"message\":\"Đã tiếp nhận yêu cầu. Nhân viên sẽ liên hệ xác nhận; đây chưa phải vé.\"}}]"
+    "detail": "[{\"status\":409,\"body\":{\"code\":\"invalid_booking\",\"message\":\"Yêu cầu đang được xử lý. Vui lòng thử lại.\",\"data\":{\"status\":409}}},{\"status\":201,\"body\":{\"received\":true,\"code\":\"HJ-23F2275201AF\",\"status\":\"new\",\"status_label\":\"Chờ xác nhận\",\"message\":\"Đã tiếp nhận yêu cầu. Nhân viên sẽ liên hệ xác nhận; đây chưa phải vé.\"}}]"
   },
   {
     "name": "Idempotency retry returns same code",

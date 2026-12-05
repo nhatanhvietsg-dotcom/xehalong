@@ -1,0 +1,42 @@
+[
+  {
+    "name": "WordPress prefill includes date/time/route",
+    "ok": true
+  },
+  {
+    "name": "Network failure retains new fields",
+    "ok": true
+  },
+  {
+    "name": "Server returns real pending receipt",
+    "ok": true
+  },
+  {
+    "name": "UI waiting state, no ticket confirmation",
+    "ok": true
+  },
+  {
+    "name": "Server rejects bad time",
+    "ok": true
+  },
+  {
+    "name": "Server rejects array time",
+    "ok": true
+  },
+  {
+    "name": "Server rejects pickup too long",
+    "ok": true
+  },
+  {
+    "name": "Server rejects array dropoff",
+    "ok": true
+  },
+  {
+    "name": "Server rejects past time today",
+    "ok": true
+  },
+  {
+    "name": "Mobile form scrollable",
+    "ok": true
+  }
+]

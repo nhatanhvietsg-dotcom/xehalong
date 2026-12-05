@@ -44,3 +44,6 @@ Khách đã xác nhận quyền và cho phép dùng ảnh từ thư viện chín
 Ảnh được nhập Media Library với alt, dimensions, srcset; gán featured image cho 4 tuyến và 3 bài viết, gallery ảnh xe cho từng tuyến. Header language sửa về tiếng Việt đúng V3 trên bản cài WP chưa có language pack. Không đổi CSS, bố cục, design tokens hoặc logic booking.
 
 QA mới đạt trên 6 tổ hợp trang/kích thước: homepage/detail/booking ở 1440x900 và 390x844. Tất cả ảnh được tham chiếu tải thành công, không placeholder/horizontal overflow, lightbox mở ảnh thật và ESC đóng được, đổi tab tuyến cập nhật ảnh; form preview vẫn chặn tiếp nhận thật. Không có uncaught JS errors. Xem `qa/photos-results.json` và `qa/photos-*.png`. Các ảnh chụp/báo cáo placeholder ở phần trước chỉ còn là lịch sử đối chiếu lần đầu.
+
+## Refactor service-first
+Báo cáo hiện tại: [REFACTOR-SERVICE-FIRST-QA.md](REFACTOR-SERVICE-FIRST-QA.md). Before/after: `qa/service-first/comparison.html`. Các screenshot cũ ở phần trước ghi nhận lần triển khai trước refactor.

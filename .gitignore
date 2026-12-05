@@ -32,3 +32,9 @@ tools/build-theme.py
 tools/fetch-fonts.py
 
 assets-source/
+
+qa/service-first/source-*
+qa/service-first/*.webp
+
+qa/service-first/lead-code.txt
+tools/__pycache__/
