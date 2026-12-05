@@ -1,0 +1,212 @@
+{
+  "pages": [
+    {
+      "width": 1440,
+      "route": "/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1024x336.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-fleet-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-768x252.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-1536x1026.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-768x513.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-768x252.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        }
+      ],
+      "placeholder": false
+    },
+    {
+      "width": 1440,
+      "route": "/xe-ha-noi-ha-long/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-fleet-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-1536x1026.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1536x505.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        }
+      ],
+      "placeholder": false
+    },
+    {
+      "width": 1440,
+      "route": "/dat-ve/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [],
+      "placeholder": false
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1024x336.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-fleet-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1536x505.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-1536x1026.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-1536x1026.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1536x505.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        }
+      ],
+      "placeholder": false
+    },
+    {
+      "width": 390,
+      "route": "/xe-ha-noi-ha-long/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-fleet-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-cabin-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-destination-1536x1026.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-vehicle-768x432.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero-1536x505.webp",
+          "ok": true
+        },
+        {
+          "src": "http://127.0.0.1:3002/wp-content/uploads/2026/12/halong-journey-hero.webp",
+          "ok": true
+        }
+      ],
+      "placeholder": false
+    },
+    {
+      "width": 390,
+      "route": "/dat-ve/",
+      "lang": "vi",
+      "overflow": false,
+      "images": [],
+      "placeholder": false
+    }
+  ],
+  "lightbox": true,
+  "routeSwitch": true,
+  "previewForm": true,
+  "jsErrors": []
+}

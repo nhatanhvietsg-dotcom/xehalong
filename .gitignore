@@ -30,3 +30,5 @@ qa/staff-debug.cjs
 
 tools/build-theme.py
 tools/fetch-fonts.py
+
+assets-source/

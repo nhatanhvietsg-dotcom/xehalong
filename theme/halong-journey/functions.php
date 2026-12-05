@@ -32,3 +32,6 @@ add_filter('rank_math/frontend/description',function($description){$custom=is_si
 
 // The theme owns the description tag; keep a single tag when Rank Math is enabled.
 add_filter('rank_math/frontend/description','__return_empty_string',999);
+
+// The approved site content is Vietnamese, including clean WordPress installs without a language pack.
+add_filter('language_attributes',function($attributes){return preg_replace('/lang="[^"]*"/','lang="vi"',$attributes);});

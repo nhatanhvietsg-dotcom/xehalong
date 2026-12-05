@@ -8,7 +8,7 @@ Custom theme PHP bám theo HTML V3 đã duyệt. `preview/` là **bản xem giao
 - Lead private, validation server, nonce, honeypot, giới hạn gửi, idempotency đồng thời, email queue/retry, staff status + notes + audit, CSV quản trị viên.
 - Không thanh toán, giữ ghế hoặc phát hành vé tự động.
 - Chưa triển khai WordPress production: theo lựa chọn của khách, triển khai WordPress sau; Netlify chỉ xem giao diện.
-- Ba ảnh xe được khách xác nhận có quyền sử dụng và đúng Hạ Long Star ngày 05/12/2026, nhưng file gốc chưa chuyển được vào Cloud (chỉ có ảnh inline/đường dẫn Mac). Placeholder vẫn tồn tại cho đến khi nhận ZIP ảnh. Ảnh điểm đến trong V3 chưa có bằng chứng quyền sử dụng.
+- Ảnh thật đã bổ sung: 3 ảnh xe/cabin từ thư viện chính thức xehalongstar.vn theo quyền khách xác nhận; ảnh toàn cảnh và hoàng hôn Hạ Long có giấy phép CC0. Lưu local WebP, có responsive sizes trong Media Library. Xem `docs/assets-manifest.json` và `assets/images/LICENSES.md` trong theme.
 
 ## Cấu trúc
 - `theme/halong-journey/`: theme cài được vào WordPress.
@@ -42,6 +42,7 @@ define('HJ_SMTP_FROM', 'dia-chi-da-xac-minh@your-domain.vn');
 Cấu hình SPF/DKIM/DMARC tại dịch vụ email. Chạy `wp cron event run --due-now` bằng system cron mỗi phút (WP Cron không bảo đảm chạy khi không có truy cập). DB là source of truth; email lỗi có retry tối đa 4 lần và nút gửi lại ở màn hình lead. SMTP thật và việc nhận trong mailbox production cần kiểm tra sau khi có hosting/credentials.
 
 ## Ảnh và nội dung
+Sau khi kích hoạt theme, chạy `wp eval-file tools/import-approved-assets.php --path=/path/to/wordpress` để nhập bộ ảnh đã duyệt, gán ảnh trang chủ/tuyến/bài viết và tạo responsive thumbnails. Script chạy lặp không nhân bản attachment.
 Tải ảnh đã có phép vào Media Library để WordPress tạo kích thước responsive; nên dùng WebP/AVIF. Nhập Media ID theo vị trí trong Settings. Tuyến: featured image cho hero, gallery IDs cho ảnh xe. Không đặt URL hotlink. Đọc `docs/ADMIN.md`.
 
 Trang chủ là markup V3 lưu trong nội dung page `Trang chủ`; sửa bằng Code editor để giữ cấu trúc/class. Các token `{{asset:hero}}`, `{{asset:vehicle}}`, `{{asset:cabin}}`, `{{asset:fleet}}`, `{{asset:destination}}` lấy ảnh từ options; `[hj_routes]` và `[hj_journal]` lấy dữ liệu CMS. Không xóa token hoặc đổi layout khi cập nhật nội dung.
@@ -49,7 +50,7 @@ Trang chủ là markup V3 lưu trong nội dung page `Trang chủ`; sửa bằng
 ## Dữ liệu khách hàng và production gate
 Không commit DB, wp-config, SMTP secrets, credentials hoặc lead thật. Lead không có public REST, public permalink hoặc sitemap. CSV chỉ administrator, có nonce và chống CSV formula injection. Thời hạn lưu mặc định 0 (chưa tự xóa); chỉ đặt số ngày sau khi chính sách được duyệt. Theme thay đổi không xóa dữ liệu đã lưu.
 
-Trước go-live: nhận file ảnh đúng quyền, xác minh pháp nhân/quan hệ thương hiệu/hotline/giá/lịch, duyệt chính sách + retention, cấu hình HTTPS/SMTP/backup/cron và kiểm tra mobile bằng ảnh thật. Chỉ khi hoàn tất mới đặt `rights_confirmed=yes`, `WP_ENVIRONMENT_TYPE=production`, bỏ “Discourage search engines” và kiểm tra Rank Math sitemap/canonical. Không coi placeholder hoặc bản Netlify là production nghiệm thu.
+Trước go-live: đối chiếu ảnh đã được cấp quyền, xác minh pháp nhân/quan hệ thương hiệu/hotline/giá/lịch, duyệt chính sách + retention, cấu hình HTTPS/SMTP/backup/cron và kiểm tra mobile bằng ảnh thật. Chỉ khi hoàn tất mới đặt `rights_confirmed=yes`, `WP_ENVIRONMENT_TYPE=production`, bỏ “Discourage search engines” và kiểm tra Rank Math sitemap/canonical. Không coi placeholder hoặc bản Netlify là production nghiệm thu.
 
 ## Kiểm thử
 `npm ci`, `npx playwright install chromium webkit`; staging WordPress cần chạy ở `http://localhost:3000` cho các script QA hiện tại. Chạy `qa/setup-test.php` bằng WP CLI trước E2E để tạo tài khoản tổng hợp QA; script này **chỉ dùng trên staging dùng riêng**, không chạy production. `npm run test:e2e` và `npm run test:visual`. Dùng Chrome system khi có; có thể đặt đường dẫn trong script. Xem `docs/QA-REPORT.md` để phân biệt check đã chạy và phần còn chặn.

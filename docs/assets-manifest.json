@@ -2,7 +2,7 @@
   "images": [
     {
       "key": "hero",
-      "source": "https://static.vinwonders.com/production/Da-Nang-to-Ha-Long-Bay.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hạ_Long_Bay_Panorama,_Vietnam.jpg",
       "positions": [
         "Hero background",
         "route 1",
@@ -10,55 +10,70 @@
         "journal 1",
         "modal"
       ],
-      "rights": "UNVERIFIED: URL is not proof of permission",
-      "staging": "assets/images/hero.svg",
-      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+      "rights": "CC0 1.0, Mustang Joe / Joe deSousa",
+      "v3_reference_source": "https://static.vinwonders.com/production/Da-Nang-to-Ha-Long-Bay.jpg",
+      "local_file": "assets/images/hero.webp",
+      "sha256": "8a0b7354301c7dbff3b7c7d5281e31da73e4a35889eabc94ae97a1af262ce2ab",
+      "bytes": 163944,
+      "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
     },
     {
       "key": "vehicle",
-      "source": "https://static.vexere.com/production/images/1752832692896.jpeg",
+      "source": "https://xehalongstar.vn/wp-content/uploads/2025/10/DSC06570-scaled.webp",
       "positions": [
         "intro",
         "route 2",
         "journal 2"
       ],
-      "rights": "UNVERIFIED: URL is not proof of permission",
-      "staging": "assets/images/vehicle.svg",
-      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+      "rights": "User explicitly authorized official xehalongstar.vn images on 2026-12-05",
+      "v3_reference_source": "https://static.vexere.com/production/images/1752832692896.jpeg",
+      "local_file": "assets/images/vehicle.webp",
+      "sha256": "0f110e46694119af78f4ee51df5f16f510cb733bdcad9390f5e4c168c301bfec",
+      "bytes": 185254,
+      "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
     },
     {
       "key": "cabin",
-      "source": "https://file3.qdnd.vn/data/images/0/2025/07/14/upload_2183/img_9793.jpg?dpi=150&quality=100&w=870",
+      "source": "https://xehalongstar.vn/wp-content/uploads/2025/10/IMG_9781-scaled.webp",
       "positions": [
         "experience",
         "gallery 2"
       ],
-      "rights": "UNVERIFIED: URL is not proof of permission",
-      "staging": "assets/images/cabin.svg",
-      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+      "rights": "User explicitly authorized official xehalongstar.vn images on 2026-12-05",
+      "v3_reference_source": "https://file3.qdnd.vn/data/images/0/2025/07/14/upload_2183/img_9793.jpg?dpi=150&quality=100&w=870",
+      "local_file": "assets/images/cabin.webp",
+      "sha256": "6f090df8662d162bd92b0ff206aba3d2a6e745fc08b93d811126b2de791e48c6",
+      "bytes": 104164,
+      "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
     },
     {
       "key": "fleet",
-      "source": "https://vexekhachvn.com/uploads/news/2026_03/xe-ha-long-star-limousine-ha-noi-quang-ninh-5.png",
+      "source": "https://xehalongstar.vn/wp-content/uploads/2025/10/DSC06558-scaled.webp",
       "positions": [
         "gallery 1",
         "route 3"
       ],
-      "rights": "UNVERIFIED: URL is not proof of permission",
-      "staging": "assets/images/fleet.svg",
-      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+      "rights": "User explicitly authorized official xehalongstar.vn images on 2026-12-05",
+      "v3_reference_source": "https://vexekhachvn.com/uploads/news/2026_03/xe-ha-long-star-limousine-ha-noi-quang-ninh-5.png",
+      "local_file": "assets/images/fleet.webp",
+      "sha256": "88a600397044fff9dfcdbe170baee214fbba8472b60ac2fb1c39b3e32f510910",
+      "bytes": 213626,
+      "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
     },
     {
       "key": "destination",
-      "source": "https://media.eoding.com/media/travelagent/148/imagecontent/overview_2_z9aIw1m.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_Sunset,_Vietnam.jpg",
       "positions": [
         "destination",
         "route 4",
         "journal 3"
       ],
-      "rights": "UNVERIFIED: URL is not proof of permission",
-      "staging": "assets/images/destination.svg",
-      "production": "Import licensed original in Media Library and set attachment ID; no hotlink"
+      "rights": "CC0 1.0, Mustang Joe / Joe deSousa",
+      "v3_reference_source": "https://media.eoding.com/media/travelagent/148/imagecontent/overview_2_z9aIw1m.jpg",
+      "local_file": "assets/images/destination.webp",
+      "sha256": "23a1c71a0c7a430e172130b134e42439a8acd4411e304acb33c2c17b270b8115",
+      "bytes": 258592,
+      "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
     }
   ],
   "fonts": {

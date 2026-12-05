@@ -37,3 +37,10 @@ Staging chủ động `noindex,nofollow`; điểm SEO bị trừ vì không cho 
 - Chính sách, pháp nhân, hotline, giá/lịch/phương tiện cần bên vận hành xác nhận trước khi công bố.
 
 **Kết luận:** chức năng WordPress đã có triển khai và bằng chứng staging. Bản Netlify chỉ là giao diện tĩnh theo lựa chọn của khách; chưa đạt nghiệm thu production tổng thể cho đến khi hoàn tất các mục trên.
+
+## Cập nhật ảnh thật và deploy tiếp theo — 05/12/2026
+Khách đã xác nhận quyền và cho phép dùng ảnh từ thư viện chính thức xehalongstar.vn. Đã thay toàn bộ 5 placeholder bằng WebP local: ảnh xe phía trước, đội xe phía sau, khoang ghế, toàn cảnh Hạ Long và hoàng hôn. Hai ảnh địa danh do Mustang Joe / Joe deSousa công bố CC0, có nguồn/giấy phép trong manifest. Bộ ảnh chính tổng cộng khoảng 926KB trước responsive thumbnails; không hotlink ảnh production.
+
+Ảnh được nhập Media Library với alt, dimensions, srcset; gán featured image cho 4 tuyến và 3 bài viết, gallery ảnh xe cho từng tuyến. Header language sửa về tiếng Việt đúng V3 trên bản cài WP chưa có language pack. Không đổi CSS, bố cục, design tokens hoặc logic booking.
+
+QA mới đạt trên 6 tổ hợp trang/kích thước: homepage/detail/booking ở 1440x900 và 390x844. Tất cả ảnh được tham chiếu tải thành công, không placeholder/horizontal overflow, lightbox mở ảnh thật và ESC đóng được, đổi tab tuyến cập nhật ảnh; form preview vẫn chặn tiếp nhận thật. Không có uncaught JS errors. Xem `qa/photos-results.json` và `qa/photos-*.png`. Các ảnh chụp/báo cáo placeholder ở phần trước chỉ còn là lịch sử đối chiếu lần đầu.
