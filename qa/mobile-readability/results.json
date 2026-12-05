@@ -1,0 +1,246 @@
+[
+  {
+    "name": "No horizontal overflow / 320",
+    "ok": true
+  },
+  {
+    "name": "Readable hero body 320",
+    "ok": true
+  },
+  {
+    "name": "Visible hero actions 320",
+    "ok": true
+  },
+  {
+    "name": "No duplicate floating controls 320",
+    "ok": true
+  },
+  {
+    "name": "Mobile form is scrollable 320",
+    "ok": true
+  },
+  {
+    "name": "No zoom-triggering form text 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /tuyen-xe/ 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /xe-ha-noi-ha-long/ 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /dat-ve/ 320",
+    "ok": true
+  },
+  {
+    "name": "Readable booking inputs 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /cam-nang/ 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /chinh-sach-bao-mat/ 320",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow / 360",
+    "ok": true
+  },
+  {
+    "name": "Readable hero body 360",
+    "ok": true
+  },
+  {
+    "name": "Visible hero actions 360",
+    "ok": true
+  },
+  {
+    "name": "No duplicate floating controls 360",
+    "ok": true
+  },
+  {
+    "name": "Mobile form is scrollable 360",
+    "ok": true
+  },
+  {
+    "name": "No zoom-triggering form text 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /tuyen-xe/ 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /xe-ha-noi-ha-long/ 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /dat-ve/ 360",
+    "ok": true
+  },
+  {
+    "name": "Readable booking inputs 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /cam-nang/ 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /chinh-sach-bao-mat/ 360",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow / 390",
+    "ok": true
+  },
+  {
+    "name": "Readable hero body 390",
+    "ok": true
+  },
+  {
+    "name": "Visible hero actions 390",
+    "ok": true
+  },
+  {
+    "name": "No duplicate floating controls 390",
+    "ok": true
+  },
+  {
+    "name": "Mobile form is scrollable 390",
+    "ok": true
+  },
+  {
+    "name": "No zoom-triggering form text 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /tuyen-xe/ 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /xe-ha-noi-ha-long/ 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /dat-ve/ 390",
+    "ok": true
+  },
+  {
+    "name": "Readable booking inputs 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /cam-nang/ 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /chinh-sach-bao-mat/ 390",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow / 430",
+    "ok": true
+  },
+  {
+    "name": "Readable hero body 430",
+    "ok": true
+  },
+  {
+    "name": "Visible hero actions 430",
+    "ok": true
+  },
+  {
+    "name": "No duplicate floating controls 430",
+    "ok": true
+  },
+  {
+    "name": "Mobile form is scrollable 430",
+    "ok": true
+  },
+  {
+    "name": "No zoom-triggering form text 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /tuyen-xe/ 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /xe-ha-noi-ha-long/ 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /dat-ve/ 430",
+    "ok": true
+  },
+  {
+    "name": "Readable booking inputs 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /cam-nang/ 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /chinh-sach-bao-mat/ 430",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow / 768",
+    "ok": true
+  },
+  {
+    "name": "Readable hero body 768",
+    "ok": true
+  },
+  {
+    "name": "Visible hero actions 768",
+    "ok": true
+  },
+  {
+    "name": "No duplicate floating controls 768",
+    "ok": true
+  },
+  {
+    "name": "Mobile form is scrollable 768",
+    "ok": true
+  },
+  {
+    "name": "No zoom-triggering form text 768",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /tuyen-xe/ 768",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /xe-ha-noi-ha-long/ 768",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /dat-ve/ 768",
+    "ok": true
+  },
+  {
+    "name": "Readable booking inputs 768",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /cam-nang/ 768",
+    "ok": true
+  },
+  {
+    "name": "No horizontal overflow /chinh-sach-bao-mat/ 768",
+    "ok": true
+  },
+  {
+    "name": "Mobile navigation opens",
+    "ok": true
+  }
+]

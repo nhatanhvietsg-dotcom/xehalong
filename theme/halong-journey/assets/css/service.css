@@ -7,3 +7,69 @@
 @media(max-width:850px){.hero-facts{grid-template-columns:1fr 1fr;max-width:580px;gap:18px 24px}.hero-facts>div{min-width:0}.service-hero{height:auto;min-height:850px}.service-hero .hero-inner{min-height:850px;padding-top:115px;padding-bottom:185px}.service-hero h1{font-size:60px}.service-booking .booking-title{width:auto}.service-booking .passenger-field{grid-column:1/-1}.service-booking .booking-title br{display:none}.service-booking .booking-title span{font-size:24px}.route-showcase .route-image{height:410px;min-height:0}.route-data .route-meta{grid-template-columns:1fr 1fr}.pickup-section .feature-photo{height:420px;min-height:0}.pickup-section .feature-copy{padding:65px 35px}.route-comparison{margin:45px 0}.route-comparison table,.route-comparison tbody,.route-comparison tr,.route-comparison td,.route-comparison th[scope=row]{display:block;width:100%}.route-comparison thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%)}.route-comparison tr{border-top:1px solid var(--line);padding:25px 0}.routes-section .route-comparison tr{border-color:#ffffff30}.route-comparison th[scope=row]{font-size:24px;border:0;padding:0 0 15px}.route-comparison td{padding:8px 0;border:0}.route-comparison td[data-label]:before{content:attr(data-label);font-size:10px;text-transform:uppercase;letter-spacing:.1em;display:block;color:var(--muted);margin-bottom:4px}.routes-section .route-comparison td[data-label]:before{color:#b5c2c2}.route-comparison .comparison-actions{display:flex;gap:22px;align-items:center;padding-top:20px}.comparison-actions .text-link{margin:0}.service-list h3{font-size:27px}.route-detail-image{height:330px}}
 @media(max-width:600px){.service-hero h1{font-size:40px;letter-spacing:-.04em;line-height:1.12;margin:25px 0}.service-hero .hero-inner{padding-top:108px}.service-hero .hero-desc{font-size:13px;line-height:1.85}.hero-facts dd{font-size:14px}.hero-facts dt{font-size:8px}.hero-facts{gap:16px}.service-hero .hero-actions .btn{font-size:10px;padding:15px}.service-booking .booking-title span{font-size:23px}.route-data .route-meta{grid-template-columns:1fr}.route-showcase .route-image{height:325px}.route-comparison h3{font-size:29px}.service-list h3{font-size:25px}.pickup-section .feature-copy{padding:62px 24px}.pickup-section .feature-copy h2{font-size:43px}}
 @media(min-width:851px){.comparison-actions .text-link{display:table;width:max-content;max-width:100%;margin-bottom:12px}}
+
+/* Mobile reading pass: preserve V3 composition and make information legible. */
+@media(max-width:850px){
+ body{font-size:17px;line-height:1.65}
+ .header{background:rgba(14,26,30,.96)}
+ .brand small{font-size:10px;letter-spacing:.18em}
+ .mobile-menu a{font-size:17px;line-height:1.5}
+ .eyebrow{font-size:12px;line-height:1.6;letter-spacing:.12em}
+ .eyebrow.gold{color:#806135}
+ .routes-section .eyebrow.gold,.footer .eyebrow.gold{color:var(--gold2)}
+ .service-hero{height:auto;min-height:0;max-height:none}
+ .service-hero .hero-inner{height:auto;min-height:0;padding-top:125px;padding-bottom:165px}
+ .service-hero .hero-bg{background-image:linear-gradient(90deg,rgba(3,18,24,.9),rgba(3,18,24,.64)),var(--hero-image)}
+ .hero-strap{font-size:12px;letter-spacing:.12em;line-height:1.7}
+ .hero-strap:before{flex-shrink:0;width:28px}
+ .hero-facts{gap:20px 16px}
+ .hero-facts dt{font-size:12px;letter-spacing:.06em;line-height:1.5;color:#eee4d4}
+ .hero-facts dd{font-size:17px;line-height:1.5}
+ .service-hero .hero-desc{font-size:17px;line-height:1.8;color:#fff}
+ .btn,.service-hero .hero-actions .btn,.service-booking .btn,.comparison-actions .btn{font-size:14px;line-height:1.5;letter-spacing:.05em;min-height:48px;padding:15px 18px}
+ .btn-gold,.mobile-bottom button{color:var(--deep)}
+ .service-hero .hero-actions{align-items:stretch}
+ .service-hero .hero-actions .btn{flex:1 1 auto}
+ .text-link{font-size:14px;letter-spacing:.04em;min-height:44px;display:inline-flex;align-items:center}
+ .booking-title small,.booking-sub,.data-notice,.route-data .route-notice,.fine,.success-status{font-size:14px;line-height:1.75}
+ .booking-title small,.booking-sub,.data-notice,.fine{color:#4f5f61}
+ .field label,.form-grid label{font-size:13px;letter-spacing:.04em;line-height:1.6;color:#435356}
+ .field input,.field select,.form-grid input,.form-grid select,.form-grid textarea{font-size:16px;min-height:48px;line-height:1.5}
+ .form-grid .field-help{font-size:13px;color:#4f5f61}
+ .section-heading p,.intro-copy p,.service-list p,.feature-copy p,.pickup-details dd,.step p,.blog-item p,.faq details p,.faq-grid>div>p,.route-data p,.modal-content>p,.footer p,.footer-col a{font-size:16px!important;line-height:1.85}
+ .section-heading p,.intro-copy p,.service-list p,.feature-copy p,.pickup-details dd,.step p,.blog-item p,.faq details p{color:#4f5f61}
+ .routes-section .section-heading p,.route-data p,.route-data .route-notice,.routes-section .data-notice{color:#dde3e3}
+ .route-meta .eyebrow{font-size:12px;letter-spacing:.05em;color:#c9d3d3}
+ .route-meta strong,.route-data .route-meta strong{font-size:17px}
+ .route-tab{font-size:14px;letter-spacing:.04em;min-height:48px}
+ .route-comparison table{font-size:16px;line-height:1.8}
+ .route-comparison small{font-size:14px}
+ .route-comparison td[data-label]:before{font-size:12px;letter-spacing:.05em;color:#4f5f61}
+ .routes-section .route-comparison td[data-label]:before{color:#c9d3d3}
+ .route-comparison .comparison-actions{flex-wrap:wrap;gap:16px}
+ .pickup-details dt,.faq summary,.consent{font-size:16px;line-height:1.7}
+ .consent input{width:20px;height:20px;flex-shrink:0}
+ .gallery button span,.intro-photo .photo-tag{font-size:12px;letter-spacing:.05em;line-height:1.6}
+ .gallery button span{left:14px;right:10px;bottom:16px}
+ .blog-item small,.breadcrumbs,.footer h3,.footer-bottom{font-size:13px;line-height:1.7;letter-spacing:.04em}
+ .blog-item small{color:#806135}
+ .editorial{font-size:17px;line-height:1.9}
+ .mobile-bottom a,.mobile-bottom button{font-size:15px;min-height:50px;line-height:1.5}
+ .float-contact{display:none}
+ .modal{padding:12px}
+ .modal-box{max-height:calc(100dvh - 24px)}
+ .modal-content{padding-top:60px}
+ .close{width:44px;height:44px}
+}
+@media(max-width:600px){
+ .service-hero h1{font-size:clamp(34px,9.5vw,48px);line-height:1.16;letter-spacing:-.035em;margin:24px 0}
+ .service-hero h1 em{font-size:clamp(31px,8.2vw,45px)}
+ .service-hero .hero-actions{flex-direction:column;margin-top:20px;gap:12px}
+ .service-hero .hero-actions .btn{width:100%}
+ .service-hero .hero-inner{padding-top:120px}
+ .service-booking .field{padding:14px 8px}
+ .gallery>button{height:200px}
+ .brand strong{font-size:13px;letter-spacing:.12em}
+ .brand{gap:10px}
+ .form-grid{gap:20px}
+}
