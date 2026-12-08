@@ -3,7 +3,7 @@ from pathlib import Path
 import urllib.request,urllib.parse,re,shutil,json,os
 root=Path(__file__).resolve().parents[1];out=root/'preview';out.mkdir(exist_ok=True)
 base=os.getenv('HJ_WORDPRESS_URL','http://localhost:3000').rstrip('/')
-public=os.getenv('HJ_PREVIEW_PUBLIC_URL','https://cool-treacle-813b52.netlify.app').rstrip('/')
+public=os.getenv('HJ_PREVIEW_PUBLIC_URL','https://datxehalong.com').rstrip('/')
 paths=['/','/tuyen-xe/','/xe-ha-noi-ha-long/','/xe-ha-long-ha-noi/','/xe-noi-bai-ha-long/','/xe-ha-long-noi-bai/','/dat-ve/','/gioi-thieu/','/cam-nang/','/lien-he/','/diem-don-tra/','/chinh-sach-dat-ve/','/chinh-sach-bao-mat/','/cam-nang/di-ha-long-tu-ha-noi/','/cam-nang/chuan-bi-dat-limousine/','/cam-nang/chuan-bi-chuyen-di-ha-long/']
 # Include every published journal post so newly added service articles have real URLs.
 posts=json.load(urllib.request.urlopen(base+'/wp-json/wp/v2/posts?per_page=100'))
