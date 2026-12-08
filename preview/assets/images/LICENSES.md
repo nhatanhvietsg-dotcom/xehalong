@@ -13,3 +13,5 @@ All published image files are locally hosted WebP derivatives. No production ima
 CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/ . Both Commons file pages explicitly permit commercial reuse. Modifications: resize, WebP encoding and normal CSS object-fit/background-cover for the approved V3 layout. No generated/rebranded vehicles, no removal of brand markings.
 
 The three files originally shown inline by the user were not the source of these optimized files. The user separately authorized the official website library before these files were downloaded and published.
+
+Official logo: `ha-long-star-logo.webp`, https://xehalongstar.vn/wp-content/uploads/2025/10/cropped-xe-ha-long-star-logo.webp . Downloaded unchanged and locally hosted under the user’s explicit branding request on 2026-12-08. Copyright remains with the brand owner.

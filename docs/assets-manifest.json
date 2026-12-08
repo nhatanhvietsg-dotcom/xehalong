@@ -74,6 +74,20 @@
       "sha256": "23a1c71a0c7a430e172130b134e42439a8acd4411e304acb33c2c17b270b8115",
       "bytes": 258592,
       "cms": "Imported as Media Library attachment with alt text and generated responsive sizes"
+    },
+    {
+      "key": "ha-long-star-logo",
+      "source": "https://xehalongstar.vn/wp-content/uploads/2025/10/cropped-xe-ha-long-star-logo.webp",
+      "positions": [
+        "Header",
+        "Footer",
+        "Site icon"
+      ],
+      "rights": "Official brand logo. User explicitly requested reuse of Hạ Long Star identity on 2026-12-08; copyright remains with its owner.",
+      "local_file": "assets/images/ha-long-star-logo.webp",
+      "sha256": "88e44b27401b21c2af16d3c27e41caf11ac9512ee7b5a528d84af5a4b9ae22c4",
+      "bytes": 25334,
+      "cms": "Imported into Media Library as custom_logo and site_icon; source file retained unmodified."
     }
   ],
   "fonts": {

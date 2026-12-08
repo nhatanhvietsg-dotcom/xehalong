@@ -1,6 +1,12 @@
 <?php
 if (!defined('ABSPATH')) exit;
 function hj_phone_url(){return hj_option('hotline')?'tel:'.preg_replace('/[^+0-9]/','',hj_option('hotline')):home_url('/lien-he/');}
+function hj_brand(){
+ $logo=(int)get_theme_mod('custom_logo');
+ if($logo)echo wp_get_attachment_image($logo,'thumbnail',false,['class'=>'site-logo','alt'=>'Logo Hạ Long Star','loading'=>'eager']);
+ else echo '<img class="site-logo" width="512" height="512" src="'.esc_url(get_theme_file_uri('/assets/images/ha-long-star-logo.webp')).'" alt="Logo Hạ Long Star">';
+ echo '<div><strong>'.esc_html(hj_option('brand','HẠ LONG STAR')).'</strong><small>LIMOUSINE</small></div>';
+}
 function hj_asset($key){$id=absint(hj_option($key));return $id&&wp_attachment_is_image($id)?wp_get_attachment_image_url($id,'full'):get_theme_file_uri('/assets/images/'.$key.'.webp');}
 function hj_routes_data(){
  $data=[];foreach(get_posts(['post_type'=>'route','posts_per_page'=>100,'orderby'=>['menu_order'=>'ASC','ID'=>'ASC']]) as $p){$meta=fn($k)=>get_post_meta($p->ID,'_hj_'.$k,true);$data[]=['id'=>$p->ID,'slug'=>$p->post_name,'url'=>get_permalink($p),'from'=>$meta('origin'),'to'=>$meta('destination'),'name'=>$p->post_title,'desc'=>$p->post_excerpt,'duration'=>$meta('duration')?:'Cần xác nhận','price'=>$meta('price')?:'Cần xác nhận','frequency'=>$meta('frequency')?:'Nhân viên xác nhận','vehicle'=>$meta('vehicle')?:'Cần xác nhận','img'=>get_the_post_thumbnail_url($p,'large')?:hj_asset('hero'),'alt'=>get_post_meta(get_post_thumbnail_id($p),'_wp_attachment_image_alt',true)?:$p->post_title];}return $data;

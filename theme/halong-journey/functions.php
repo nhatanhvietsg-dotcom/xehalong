@@ -29,7 +29,7 @@ add_filter('wp_robots',function($robots){if(wp_get_environment_type()!=='product
 add_action('send_headers',function(){header('X-Content-Type-Options: nosniff');header('Referrer-Policy: strict-origin-when-cross-origin');if(is_page('dat-ve'))nocache_headers();});
 
 add_action('wp_head',function(){foreach(['font-0.woff2','font-3.woff2'] as $font)echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="'.esc_url(get_theme_file_uri('/assets/fonts/'.$font)).'">';},1);
-add_filter('rank_math/frontend/description',function($description){$custom=is_singular()?get_post_meta(get_queried_object_id(),'_hj_seo_description',true):'';return $custom?:($description?:'HALONG JOURNEY — Tuyến Limousine Hà Nội, Hạ Long, Nội Bài. Gửi yêu cầu để nhân viên liên hệ xác nhận.');});
+add_filter('rank_math/frontend/description',function($description){$custom=is_singular()?get_post_meta(get_queried_object_id(),'_hj_seo_description',true):'';return $custom?:($description?:'HẠ LONG STAR — Tuyến Limousine Hà Nội, Hạ Long, Nội Bài. Gửi yêu cầu để nhân viên liên hệ xác nhận.');});
 
 // The theme owns the description tag; keep a single tag when Rank Math is enabled.
 add_filter('rank_math/frontend/description','__return_empty_string',999);
@@ -37,7 +37,7 @@ add_filter('rank_math/frontend/description','__return_empty_string',999);
 // The approved site content is Vietnamese, including clean WordPress installs without a language pack.
 add_filter('language_attributes',function($attributes){return preg_replace('/lang="[^"]*"/','lang="vi"',$attributes);});
 
-add_filter('pre_get_document_title',function($title){if(is_singular()){$id=get_queried_object_id();$custom=get_post_meta($id,'_hj_seo_title',true)?:get_post_meta($id,'rank_math_title',true);if($custom)return hj_expand_seo($custom,$id);}if(is_front_page())return 'Xe Limousine Hà Nội – Hạ Long | Hạ Long Star · HALONG JOURNEY';if(is_post_type_archive('route'))return 'Tuyến xe & Giá vé Limousine Hà Nội, Hạ Long, Nội Bài';return $title;});
+add_filter('pre_get_document_title',function($title){if(is_singular()){$id=get_queried_object_id();$custom=get_post_meta($id,'_hj_seo_title',true)?:get_post_meta($id,'rank_math_title',true);if($custom)return hj_expand_seo($custom,$id);}if(is_front_page())return 'Xe Limousine Hà Nội – Hạ Long | Hạ Long Star Limousine';if(is_post_type_archive('route'))return 'Tuyến xe & Giá vé Limousine Hà Nội, Hạ Long, Nội Bài';return $title;});
 
 // Native metadata is the single frontend provider; Rank Math remains available for editing and sitemaps.
 add_filter('rank_math/frontend/disable_integration','__return_true');
