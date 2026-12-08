@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-if(HJ.preview)HJ.today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+if(HJ.preview||HJ.bookingProvider==='netlify')HJ.today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const routes=HJ.routes || []; let selected=0, returnFocus=null, activeDialog=null, pending=false, requestId=crypto.randomUUID();
 const field=(key)=>$('#lead'+key);
 function setValue(key,value){if(field(key)&&value!==undefined)field(key).value=String(value);}
@@ -39,11 +39,27 @@ $('#leadForm')?.addEventListener('submit',async e=>{
  if(HJ.preview){err.textContent='Bản xem giao diện tĩnh: chưa tiếp nhận yêu cầu. Chức năng lưu và thông báo nhân viên nằm trong bản WordPress.';return;}
  if(!routes.some(r=>r.from===field('From').value&&r.to===field('To').value)){err.textContent='Vui lòng chọn tuyến được hỗ trợ.';return;}
  if(field('Date').value<HJ.today){err.textContent='Ngày đi phải từ hôm nay theo giờ Việt Nam.';return;}
+ const normalizedPhone=field('Phone').value.replace(/[\s().-]/g,'');
+ if(!/^(0[35789][0-9]{8}|\+84[35789][0-9]{8})$/.test(normalizedPhone)){err.textContent='Vui lòng nhập số điện thoại di động Việt Nam hợp lệ.';return;}
+ if(field('Name').value.trim().length<2){err.textContent='Vui lòng nhập họ tên từ 2 ký tự.';return;}
+ if(!$('#leadConsent').checked){err.textContent='Cần đồng ý chính sách xử lý thông tin.';return;}
+ if(field('Time').value&&field('Date').value===HJ.today){const now=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date());if(field('Time').value<now){err.textContent='Giờ mong muốn đã qua. Vui lòng chọn giờ khác hoặc để nhân viên tư vấn.';return;}}
  const payload={name:field('Name').value.trim(),phone:field('Phone').value.trim(),from:field('From').value,to:field('To').value,date:field('Date').value,time:field('Time').value,pickup:field('Pickup').value.trim(),dropoff:field('Dropoff').value.trim(),pax:Number(field('Pax').value),notes:field('Notes').value,consent:$('#leadConsent').checked,website:$('#leadForm [name="website"]').value,source:location.origin+location.pathname,request_id:requestId};
  ['utm_source','utm_medium','utm_campaign'].forEach(k=>payload[k]=params.get(k)||'');
  const button=e.target.querySelector('[type="submit"]');pending=true;button.disabled=true;const previous=button.textContent;button.textContent='Đang gửi yêu cầu…';
- try{const response=await fetch(HJ.endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-HJ-Nonce':HJ.nonce},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.received||!data.code)throw new Error(data.message||'Chưa lưu được yêu cầu. Vui lòng thử lại.');
- $('#bookingFormContent').style.display='none';$('#leadSuccess').style.display='block';$('#successSummary').textContent='Đã tiếp nhận yêu cầu #'+data.code+'. Trạng thái: Chờ xác nhận. Nhân viên sẽ liên hệ xác nhận lịch xe, giá và điểm đón trả.';$('#leadSuccess').tabIndex=-1;$('#leadSuccess').focus();requestId=crypto.randomUUID();
+ try{let summary;
+ if(HJ.bookingProvider==='netlify'){
+  if(payload.website)throw new Error('Không thể tiếp nhận yêu cầu.');
+  const reference='HS-'+requestId.replaceAll('-','').slice(0,12).toUpperCase();
+  const body=new URLSearchParams({...payload,phone:normalizedPhone,consent:'Đã đồng ý',reference,'form-name':HJ.formName,subject:'Hạ Long Star - Yêu cầu đặt vé mới (%{submissionId})',policy_version:HJ.policyVersion||'2026-12-08'});
+  const response=await fetch(HJ.formAction,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+  if(!response.ok)throw new Error('Chưa gửi được yêu cầu. Thông tin vẫn được giữ, vui lòng thử lại hoặc gọi '+(HJ.hotline||'0919 003 169')+'.');
+  summary='Đã gửi yêu cầu. Mã tham chiếu: '+reference+'. Nhân viên sẽ liên hệ xác nhận lịch xe, giá và điểm đón trả. Vui lòng giữ mã này khi cần hỗ trợ.';
+ }else{
+  const response=await fetch(HJ.endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-HJ-Nonce':HJ.nonce},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.received||!data.code)throw new Error(data.message||'Chưa lưu được yêu cầu. Vui lòng thử lại.');
+  summary='Đã tiếp nhận yêu cầu #'+data.code+'. Trạng thái: Chờ xác nhận. Nhân viên sẽ liên hệ xác nhận lịch xe, giá và điểm đón trả.';
+ }
+ $('#bookingFormContent').style.display='none';$('#leadSuccess').style.display='block';$('#successSummary').textContent=summary;$('#leadSuccess').tabIndex=-1;$('#leadSuccess').focus();requestId=crypto.randomUUID();
  }catch(error){err.textContent=error instanceof TypeError?'Không kết nối được máy chủ. Thông tin vẫn được giữ, vui lòng thử lại.':error.message;err.scrollIntoView({block:'nearest'});}
  finally{pending=false;button.disabled=false;button.textContent=previous;}
 });

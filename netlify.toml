@@ -1,6 +1,6 @@
 [build]
   publish = "preview"
-  command = "echo 'Visual preview only; WordPress theme is in theme/halong-journey'"
+  command = "echo 'Static site with Netlify Forms; WordPress theme is in theme/halong-journey'"
 [[headers]]
   for = "/*"
   [headers.values]

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "Netlify provider enabled",
+    "ok": true
+  },
+  {
+    "name": "Real form action",
+    "ok": true
+  },
+  {
+    "name": "No obsolete preview banner",
+    "ok": true
+  },
+  {
+    "name": "Invalid mobile blocked",
+    "ok": true
+  },
+  {
+    "name": "503 never shows false success",
+    "ok": true
+  },
+  {
+    "name": "Failed request preserves fields",
+    "ok": true
+  },
+  {
+    "name": "URL encoded request",
+    "ok": true
+  },
+  {
+    "name": "Correct form identity",
+    "ok": true
+  },
+  {
+    "name": "All journey fields sent",
+    "ok": true
+  },
+  {
+    "name": "Reference and policy included",
+    "ok": true
+  },
+  {
+    "name": "Payload fields are registered",
+    "ok": true
+  },
+  {
+    "name": "Network failure preserves form",
+    "ok": true
+  },
+  {
+    "name": "HTTP success acknowledged as request",
+    "ok": true
+  },
+  {
+    "name": "Never claims a confirmed ticket",
+    "ok": true
+  },
+  {
+    "name": "Retry retains request reference",
+    "ok": true
+  },
+  {
+    "name": "Privacy describes Netlify processing",
+    "ok": true
+  }
+]

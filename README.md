@@ -61,4 +61,8 @@ Trước go-live: đối chiếu ảnh đã được cấp quyền, xác minh ph
 `npm ci`, `npx playwright install chromium webkit`; staging WordPress cần chạy ở `http://localhost:3000` cho các script QA hiện tại. Chạy `qa/setup-test.php` bằng WP CLI trước E2E để tạo tài khoản tổng hợp QA; script này **chỉ dùng trên staging dùng riêng**, không chạy production. `npm run test:e2e` và `npm run test:visual`. Dùng Chrome system khi có; có thể đặt đường dẫn trong script. Xem `docs/QA-REPORT.md` để phân biệt check đã chạy và phần còn chặn.
 
 ## Netlify
-Publish directory: `preview`; cấu hình có sẵn `netlify.toml`. Thư mục `.netlify` được loại khỏi Git. `preview` không chạy WordPress/PHP/DB và form hiển thị rõ chưa tiếp nhận. Domain dự kiến `datve.xehalongstar.vn` chưa gắn; không thay DNS khi chưa tới bước triển khai production.
+Website hiện chạy tại https://datxehalong.com với Netlify Forms theo lựa chọn dùng trước của chủ website. Publish directory: `preview`; `.netlify` được loại khỏi Git. WordPress/PHP/CMS đầy đủ vẫn là giai đoạn triển khai hosting sau.
+
+Form `ha-long-star-booking` dùng POST URL-encoded tới `/__forms.html`, lưu yêu cầu trong Netlify. Trang quản lý: https://app.netlify.com/projects/cool-treacle-813b52/forms (yêu cầu đăng nhập). Email thông báo được cấu hình về `tiencuongbose@gmail.com`; cần chủ hộp thư xác nhận theo email của Netlify trước khi nhận thông báo. Xem `docs/NETLIFY-BOOKING.md` để quản lý, kiểm tra Spam và xuất CSV.
+
+`python3 tools/export-preview.py` xuất bản Forms mặc định; đặt `HJ_BOOKING_PROVIDER=preview` nếu cần bản xem giao diện không gửi yêu cầu. Không commit dữ liệu khách hàng, CSV hoặc thông tin đăng nhập. CMS WordPress về sau có quy trình trạng thái riêng; Netlify Forms hiện chỉ quản lý biểu mẫu và chống spam.

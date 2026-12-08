@@ -355,7 +355,7 @@
     "detail": ""
   },
   {
-    "name": "Preview never fakes backend receipt",
+    "name": "Failed Netlify submission never fakes receipt",
     "ok": true,
     "detail": ""
   },
