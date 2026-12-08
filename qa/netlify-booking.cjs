@@ -20,7 +20,7 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
   const data=new URLSearchParams(requests[0].body);check('URL encoded request',requests[0].headers['content-type']==='application/x-www-form-urlencoded');
   check('Correct form identity',data.get('form-name')==='ha-long-star-booking');
   check('All journey fields sent',data.get('time')==='10:30'&&data.get('phone')==='0919003169'&&data.get('pickup').includes('Điểm đón')&&data.get('dropoff').includes('Điểm trả')&&data.get('consent')==='Đã đồng ý');
-  check('Reference and policy included',/^HS-[A-F0-9]{12}$/.test(data.get('reference'))&&data.get('policy_version')==='2026-12-08');
+  check('Reference and policy included',/^HS-[A-F0-9]{12}$/.test(data.get('reference'))&&data.get('policy_version')==='2026-12-08.2');
   const schema=fs.readFileSync('tools/netlify-forms.html','utf8');check('Payload fields are registered',[...data.keys()].every(k=>schema.includes(`name="${k}"`)));
   mode='network';await p.locator('#leadForm button[type=submit]').click();await p.locator('#formError').filter({hasText:'Không kết nối được'}).waitFor();check('Network failure preserves form',await p.locator('#leadSuccess').isHidden()&&await p.inputValue('#leadName')==='QA KHÔNG ĐIỀU XE');
   mode='ok';await p.locator('#leadForm button[type=submit]').click();await p.locator('#leadSuccess').waitFor({state:'visible'});

@@ -4,6 +4,7 @@ require_once __DIR__.'/inc/cms.php';
 require_once __DIR__.'/inc/bookings.php';
 require_once __DIR__.'/inc/presentation.php';
 require_once __DIR__.'/inc/seo.php';
+require_once __DIR__.'/inc/policies.php';
 add_action('after_setup_theme', function(){
  add_theme_support('custom-logo',['height'=>80,'width'=>80,'flex-height'=>true,'flex-width'=>true]); add_theme_support('title-tag'); add_theme_support('post-thumbnails'); add_theme_support('html5',['search-form','gallery','caption','style','script']);
  register_nav_menus(['primary'=>'Điều hướng chính']);

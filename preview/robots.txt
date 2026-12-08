@@ -1,2 +1,10 @@
+User-agent: AdsBot-Google
+Allow: /
+Disallow: /__forms.html
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /__forms.html
+
 User-agent: *
 Disallow: /

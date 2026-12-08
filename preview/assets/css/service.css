@@ -104,3 +104,24 @@
  .float-contact .float-zalo{font-size:16px}
 }
 @media(max-width:600px){.service-hero .hero-actions{padding-right:62px}}
+
+/* Policy pages use the same editorial typography as the service pages. */
+.policy-copy{font-size:17px;line-height:1.9}
+.policy-copy h2{font:400 clamp(27px,3vw,36px)/1.35 'Playfair Display',serif;margin:42px 0 18px}
+.policy-copy a{color:#72552b;text-decoration:underline;text-underline-offset:4px}
+.policy-copy li{margin:12px 0}.policy-copy ul,.policy-copy ol{padding-left:25px}
+.policy-updated{font-size:14px;color:#586769;border-bottom:1px solid var(--line);padding-bottom:22px;margin-top:0}
+.policy-directory{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:28px 0}
+.policy-directory a{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6;text-decoration:none}
+.policy-directory a:hover{text-decoration:underline}.policy-directory span{flex-shrink:0}
+.policy-table-wrap{overflow-x:auto;margin:24px 0}
+.policy-table-wrap table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.7;text-align:left}
+.policy-table-wrap caption{text-align:left;font-weight:600;margin-bottom:14px}
+.policy-table-wrap th,.policy-table-wrap td{padding:15px 12px;border:1px solid var(--line);vertical-align:top}
+.policy-table-wrap thead{background:#ede8de}.policy-table-wrap th{font-weight:600}
+.footer-policies{padding:32px 0;border-top:1px solid #ffffff28}
+.footer-policies h3{margin:0 0 12px}.footer-policies .policy-hub-link{color:var(--gold2);font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.footer-policies .policy-directory{grid-template-columns:repeat(4,1fr);margin:18px 0 0;gap:0 25px}
+.footer-policies .policy-directory a{color:#d8e0df;border-color:#ffffff28;font-size:14px}
+@media(max-width:850px){.footer-policies .policy-directory{grid-template-columns:1fr 1fr}.footer-policies .policy-directory a{font-size:16px}}
+@media(max-width:600px){.policy-directory,.footer-policies .policy-directory{grid-template-columns:1fr}.policy-table-wrap th,.policy-table-wrap td{padding:12px 8px}.policy-copy h2{margin-top:32px}.policy-copy{font-size:17px}.policy-copy a{overflow-wrap:anywhere}}
