@@ -42,6 +42,6 @@ elif (out/'__forms.html').exists():(out/'__forms.html').unlink()
 shutil.copytree(root/'theme/halong-journey/assets',out/'assets',dirs_exist_ok=True)
 uploads=root/'wordpress/wp-content/uploads'
 if uploads.exists():shutil.copytree(uploads,out/'wp-content/uploads',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.php','*.log','*.sql'))
-(out/'robots.txt').write_text('User-agent: AdsBot-Google\nAllow: /\nDisallow: /__forms.html\n\nUser-agent: AdsBot-Google-Mobile\nAllow: /\nDisallow: /__forms.html\n\nUser-agent: *\nDisallow: /\n')
+(out/'robots.txt').write_text('User-agent: AdsBot-Google\nDisallow: /__forms.html\nAllow: /\n\nUser-agent: AdsBot-Google-Mobile\nDisallow: /__forms.html\nAllow: /\n\nUser-agent: *\nDisallow: /\n')
 (out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src \'self\'; img-src \'self\' data:; style-src \'self\' \'unsafe-inline\'; script-src \'self\' \'unsafe-inline\' blob:; connect-src \'self\'; font-src \'self\'; frame-ancestors \'none\'\n')
 print('Exported',len(paths),'public pages; booking provider: '+provider+'. No WordPress API credentials or customer data.')

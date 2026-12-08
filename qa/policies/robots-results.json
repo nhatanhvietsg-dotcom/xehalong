@@ -1,0 +1,26 @@
+[
+  {
+    "agent": "AdsBot-Google",
+    "path": "/chinh-sach-bao-mat/",
+    "allowed": true,
+    "passed": true
+  },
+  {
+    "agent": "AdsBot-Google",
+    "path": "/__forms.html",
+    "allowed": false,
+    "passed": true
+  },
+  {
+    "agent": "AdsBot-Google-Mobile",
+    "path": "/chinh-sach-bao-mat/",
+    "allowed": true,
+    "passed": true
+  },
+  {
+    "agent": "AdsBot-Google-Mobile",
+    "path": "/__forms.html",
+    "allowed": false,
+    "passed": true
+  }
+]
