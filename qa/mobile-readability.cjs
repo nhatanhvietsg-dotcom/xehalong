@@ -12,7 +12,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('assert')
     if(route==='/'){
      check(`Readable hero body ${width}`,await page.locator('.hero-desc').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=17));
      check(`Visible hero actions ${width}`,await page.locator('.hero-actions').evaluate(e=>{const r=e.getBoundingClientRect(),h=e.closest('.hero').getBoundingClientRect();return r.right<=innerWidth&&r.bottom<=h.bottom}));
-     check(`No duplicate floating controls ${width}`,await page.locator('.float-contact').isHidden());
+     check(`Floating Zalo and Call visible ${width}`,await page.locator('.float-contact').isVisible()&&await page.locator('.float-contact a').count()===2);
      await page.locator('.hero-actions [data-book]').click();
      check(`Mobile form is scrollable ${width}`,await page.locator('.modal-box').evaluate(e=>e.scrollHeight>e.clientHeight&&e.clientHeight<=innerHeight));
      check(`No zoom-triggering form text ${width}`,await page.locator('.modal .form-grid input,.modal .form-grid select,.modal .form-grid textarea').evaluateAll(es=>es.every(e=>parseFloat(getComputedStyle(e).fontSize)>=16)));

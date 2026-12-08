@@ -89,3 +89,18 @@
  .mobile-menu a{display:block;padding:16px 2px;border-bottom:1px solid #ffffff24;font-size:18px;line-height:1.5;letter-spacing:.02em}
 }
 @media(max-width:850px){.mobile-menu{max-height:calc(100dvh - 72px)}}
+
+/* Direct Zalo and telephone actions requested for all screen sizes. */
+.float-contact{display:flex;gap:12px}
+.float-contact a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:700;text-decoration:none;line-height:1.3}
+.float-contact .float-zalo{background:#0068d9;color:#fff;font-size:19px;letter-spacing:-.04em}
+.float-contact .float-call{background:var(--gold);color:var(--deep)}
+.float-contact a:hover{background:#203b41;color:#fff}
+.float-contact svg{flex-shrink:0}
+.float-call span{display:none}
+@media(max-width:850px){
+ .float-contact{display:flex;right:12px;bottom:calc(88px + env(safe-area-inset-bottom,0px));gap:10px}
+ .float-contact a{width:50px;height:50px;border-radius:50%;font-size:14px}
+ .float-contact .float-zalo{font-size:16px}
+}
+@media(max-width:600px){.service-hero .hero-actions{padding-right:62px}}
