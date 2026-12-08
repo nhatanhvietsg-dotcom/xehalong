@@ -25,3 +25,9 @@ The static site's privacy page describes Netlify processing and the contact for 
 - 75 service/layout checks and 61 mobile readability checks passed.
 - 16 Netlify-specific browser checks passed: form identity, matching registered fields, URL-encoded body, journey/consent/reference data, invalid phone, HTTP 503, network failure with preserved fields, retry reference, success wording, and privacy copy. These tests mock the transport and do not prove live storage.
 - A separate live submission marked **QA — KHÔNG ĐIỀU XE** must be verified in Netlify after deployment. Leave it clearly identifiable as testing rather than removing real submissions.
+
+## Live setup evidence (2026-12-08)
+
+Deploy `e8e09de` registered Netlify form ID `6b17e47680b39bf0a3a5ccf8`, with all 20 expected fields and honeypot enabled. All 18 live public pages match the exported Forms build. Direct authenticated management URL: https://app.netlify.com/projects/cool-treacle-813b52/forms/6b17e47680b39bf0a3a5ccf8 .
+
+The one live QA request was filled in but **not submitted**: automatic action review rejected the final submission because the exact test payload and possible email notification needed explicit user authorization. A request for authorization was presented; do not retry the submission or use an indirect method until the owner agrees. At the last inspection, the form had no verified submissions. The notification recipient was still waiting for email confirmation. Neither live storage nor real Gmail delivery has been claimed as tested.
