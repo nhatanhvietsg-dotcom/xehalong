@@ -1,0 +1,54 @@
+[
+  {
+    "width": 320,
+    "passed": true
+  },
+  {
+    "width": 390,
+    "passed": true
+  },
+  {
+    "width": 768,
+    "passed": true
+  },
+  {
+    "width": 850,
+    "passed": true
+  },
+  {
+    "width": 900,
+    "passed": true
+  },
+  {
+    "width": 1024,
+    "passed": true
+  },
+  {
+    "width": 1100,
+    "passed": true
+  },
+  {
+    "width": 1101,
+    "passed": true
+  },
+  {
+    "width": 1180,
+    "passed": true
+  },
+  {
+    "width": 1280,
+    "passed": true
+  },
+  {
+    "width": 1360,
+    "passed": true
+  },
+  {
+    "width": 1440,
+    "passed": true
+  },
+  {
+    "width": 1920,
+    "passed": true
+  }
+]

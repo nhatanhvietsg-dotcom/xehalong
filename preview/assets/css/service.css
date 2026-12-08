@@ -77,3 +77,15 @@
  .brand{gap:10px}
  .form-grid{gap:20px}
 }
+
+/* Readable primary navigation, with room for the larger labels. */
+.nav-links a{font-size:16px;line-height:1.5;letter-spacing:.02em;min-height:44px;display:flex;align-items:center}
+@media(max-width:1360px){.nav-phone{display:none}}
+@media(max-width:1100px){
+ .nav-links,.nav>.btn{display:none}
+ .hamb{display:block}
+ .mobile-menu{position:absolute;top:100%;left:0;right:0;background:var(--deep);padding:16px 26px 26px;box-shadow:0 20px 35px #0004;max-height:calc(100dvh - 92px);overflow-y:auto}
+ .mobile-menu.open{display:block}
+ .mobile-menu a{display:block;padding:16px 2px;border-bottom:1px solid #ffffff24;font-size:18px;line-height:1.5;letter-spacing:.02em}
+}
+@media(max-width:850px){.mobile-menu{max-height:calc(100dvh - 72px)}}
