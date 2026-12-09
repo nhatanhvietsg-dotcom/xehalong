@@ -12,6 +12,7 @@ add_action('after_setup_theme', function(){
 add_action('wp_enqueue_scripts',function(){
  wp_enqueue_style('hj-main',get_theme_file_uri('/assets/css/main.css'),[],filemtime(__DIR__.'/assets/css/main.css'));
  wp_enqueue_style('hj-service',get_theme_file_uri('/assets/css/service.css'),['hj-main'],filemtime(__DIR__.'/assets/css/service.css'));
+ wp_enqueue_style('hj-brand',get_theme_file_uri('/assets/css/brand.css'),['hj-service'],filemtime(__DIR__.'/assets/css/brand.css'));
  wp_enqueue_style('hj-fonts',get_theme_file_uri('/assets/css/fonts.css'),[],'1.0');
  wp_enqueue_script('hj-main',get_theme_file_uri('/assets/js/main.js'),[],filemtime(__DIR__.'/assets/js/main.js'),true);
  wp_localize_script('hj-main','HJ',['endpoint'=>rest_url('halong/v1/bookings'),'nonce'=>wp_create_nonce('hj_booking'),'routes'=>hj_routes_data(),'today'=>(new DateTimeImmutable('now',new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d')]);

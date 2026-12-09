@@ -1,0 +1,142 @@
+{
+  "results": [
+    {
+      "width": 390,
+      "geometryUnchanged": true
+    },
+    {
+      "width": 1440,
+      "geometryUnchanged": true
+    },
+    {
+      "width": 320,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/dat-ve/",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/tuyen-xe/",
+      "noOverflow": true
+    },
+    {
+      "width": 320,
+      "route": "/chinh-sach-bao-mat/",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/dat-ve/",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/tuyen-xe/",
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "route": "/chinh-sach-bao-mat/",
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "route": "/dat-ve/",
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "route": "/tuyen-xe/",
+      "noOverflow": true
+    },
+    {
+      "width": 768,
+      "route": "/chinh-sach-bao-mat/",
+      "noOverflow": true
+    },
+    {
+      "width": 1101,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 1101,
+      "route": "/dat-ve/",
+      "noOverflow": true
+    },
+    {
+      "width": 1101,
+      "route": "/tuyen-xe/",
+      "noOverflow": true
+    },
+    {
+      "width": 1101,
+      "route": "/chinh-sach-bao-mat/",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "route": "/dat-ve/",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "route": "/tuyen-xe/",
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "route": "/chinh-sach-bao-mat/",
+      "noOverflow": true
+    }
+  ],
+  "contrast": [
+    {
+      "name": "button",
+      "ratio": 10.12
+    },
+    {
+      "name": "body",
+      "ratio": 12.25
+    },
+    {
+      "name": "muted",
+      "ratio": 5.96
+    },
+    {
+      "name": "link",
+      "ratio": 5.87
+    },
+    {
+      "name": "header",
+      "ratio": 12.36
+    },
+    {
+      "name": "call",
+      "ratio": 5.95
+    },
+    {
+      "name": "route body",
+      "ratio": 6.46
+    }
+  ]
+}

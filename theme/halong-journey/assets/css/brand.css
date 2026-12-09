@@ -1,0 +1,74 @@
+/* Hạ Long Star logo palette. Color only: preserve V3 geometry and motion. */
+:root{
+ --brand-green:#307048;--brand-red:#c51a12;--brand-yellow:#ffeb3b;
+ --ink:#173b29;--deep:#103c28;--cream:#fffef5;--gold:var(--brand-yellow);
+ --gold2:#fff59a;--muted:#526858;--line:rgba(23,59,41,.18)
+}
+::selection{background:var(--gold);color:var(--deep)}
+.btn-gold{background:var(--gold);color:var(--deep)}
+.btn-gold:hover{background:#f5da24;color:var(--deep)}
+.btn-dark:hover{background:var(--brand-green)}
+.btn-outline{border-color:#fff8}
+.btn-outline:hover{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+.top-progress{background:var(--brand-red)}
+.header{background:linear-gradient(to bottom,rgba(7,38,23,.88),transparent)}
+.header.scrolled{background:rgba(16,60,40,.98);box-shadow:0 9px 40px #0726172c}
+.brand small{color:var(--gold2)}
+.nav-links a:hover,.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu{background:var(--deep)}
+.hero{background:var(--deep)}
+.hero-bg{background-image:linear-gradient(90deg,rgba(7,38,23,.85),rgba(7,38,23,.46) 54%,rgba(7,38,23,.14)),linear-gradient(0deg,rgba(0,0,0,.35),transparent 36%),var(--hero-image)}
+.hero-strap,.hero h1 em{color:var(--gold2)}
+.hero-facts>div{border-color:#fff59a66}
+.hero-facts dt,.hero-vertical{color:#eff4d5}
+.hero-desc{color:#f3f8f1}
+.eyebrow.gold,.blog-item small,.intro-list small,.booking-sub b,.success-status{color:var(--brand-green)}
+.text-link{border-color:var(--brand-green)}
+.text-link:hover,.policy-copy a{color:var(--brand-green)}
+.intro-photo:after{border-color:var(--brand-green)}
+.section-heading p,.intro-copy p,.service-list p,.feature-copy p,.pickup-details dd,.step p,.blog-item p,.faq details p,.faq-grid>div>p,.booking-sub,.fine,.modal-content>p,.success p,.policy-updated{color:var(--muted)}
+.field label,.form-grid label{color:#435d4a}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23526858' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.routes-section{background:var(--deep)}
+.route-data{background:#245c3b}
+.route-tab{color:#d4e5d7}
+.route-tab.active,.route-data>.eyebrow,.routes-section .eyebrow.gold,.footer .eyebrow.gold{color:var(--gold2)}
+.route-data p,.route-data .route-notice,.routes-section .section-heading p,.routes-section .data-notice{color:#e0ece1}
+.route-meta .eyebrow,.routes-section .route-comparison th[scope=col],.routes-section .route-comparison td[data-label]:before{color:#cfdfd1}
+.routes-section .text-link{border-color:var(--gold)}
+.routes-section .text-link:hover{color:var(--gold)}
+.feature-copy,.policy-table-wrap thead{background:#f5f4d8}
+.steps{background:#eef3e8}
+.feature-points div,.pickup-details>div,.step{border-color:var(--line)}
+.feature-points b,.step>span{color:var(--brand-red)}
+.gallery>button,.destination,.modal-visual{background:var(--deep)}
+.destination:after{background:linear-gradient(90deg,#072617c9,#07261728)}
+.destination p,.inner-hero p{color:#e0ece1}
+.faq details{border-color:var(--line)}
+.faq summary:after{color:var(--brand-green)}
+.footer{background:var(--deep)}
+.footer h3{color:var(--gold2)}
+.footer p,.footer-col a,.footer-bottom,.footer .contact-details dd,.footer .contact-details a,.footer-policies .policy-directory a{color:#d4e5d7}
+.footer-col a:hover,.footer .contact-details a:hover,.footer-policies .policy-directory a:hover{color:var(--gold2)}
+.modal{background:#072617c9}
+.modal-box{background:var(--cream)}
+.modal-visual:after{background:linear-gradient(transparent,#072617ad)}
+.close{background:var(--deep)}
+.form-grid input,.form-grid select,.form-grid textarea{color:var(--ink);border-color:#bdccbf}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--brand-green)}
+input[type=checkbox]{accent-color:var(--brand-green)}
+:focus-visible{outline-color:var(--brand-green)}
+.header :focus-visible,.hero :focus-visible,.routes-section :focus-visible,.inner-hero :focus-visible,.footer :focus-visible{outline-color:var(--gold)}
+.image-viewer{background:#061c12ee}
+.float-contact .float-call{background:var(--brand-red);color:#fff}
+.float-contact .float-call:hover{background:#a9140d;color:#fff}
+.float-contact .float-zalo:hover{background:#0056b5;color:#fff}
+.form-error{color:#a51d16}
+@media(max-width:850px){
+ .header{background:rgba(16,60,40,.98)}
+ .service-hero .hero-bg{background-image:linear-gradient(90deg,rgba(7,38,23,.91),rgba(7,38,23,.67)),var(--hero-image)}
+ .hero-facts dt{color:#eff4d5}
+ .form-grid .field-help,.route-comparison td[data-label]:before{color:var(--muted)}
+ .mobile-bottom a{color:var(--deep);border-color:var(--brand-green)}
+ .mobile-bottom button{background:var(--gold);border-color:var(--gold);color:var(--deep)}
+}

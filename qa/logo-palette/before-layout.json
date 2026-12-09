@@ -1,0 +1,90 @@
+{
+  "390": [
+    {
+      "key": "container nav",
+      "x": 20,
+      "y": 0,
+      "width": 350,
+      "height": 72
+    },
+    {
+      "key": "",
+      "x": 20,
+      "y": 164.390625,
+      "width": 350,
+      "height": 85.9375
+    },
+    {
+      "key": "hero-actions",
+      "x": 20,
+      "y": 576.109375,
+      "width": 350,
+      "height": 118
+    },
+    {
+      "key": "booking service-booking",
+      "x": 20,
+      "y": 744.109375,
+      "width": 350,
+      "height": 501.828125
+    },
+    {
+      "key": "route-comparison",
+      "x": 20,
+      "y": 3114.34375,
+      "width": 350,
+      "height": 1817.5
+    },
+    {
+      "key": "footer",
+      "x": 0,
+      "y": 14862.65625,
+      "width": 390,
+      "height": 2232.90625
+    }
+  ],
+  "1440": [
+    {
+      "key": "container nav",
+      "x": 50,
+      "y": 0,
+      "width": 1340,
+      "height": 92
+    },
+    {
+      "key": "",
+      "x": 50,
+      "y": 231.9375,
+      "width": 1100,
+      "height": 186.625
+    },
+    {
+      "key": "hero-actions",
+      "x": 50,
+      "y": 620.0625,
+      "width": 1340,
+      "height": 50
+    },
+    {
+      "key": "booking service-booking",
+      "x": 50,
+      "y": 817,
+      "width": 1340,
+      "height": 118
+    },
+    {
+      "key": "route-comparison",
+      "x": 50,
+      "y": 2172.640625,
+      "width": 1340,
+      "height": 614.3125
+    },
+    {
+      "key": "footer",
+      "x": 0,
+      "y": 9272.125,
+      "width": 1440,
+      "height": 977.890625
+    }
+  ]
+}
