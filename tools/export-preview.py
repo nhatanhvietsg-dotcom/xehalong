@@ -16,7 +16,7 @@ paths=list(dict.fromkeys(paths+[urllib.parse.urlsplit(post['link']).path for pos
 for path in paths:
  html=urllib.request.urlopen(base+path).read().decode()
  def config(m):
-  data=json.loads(m[1]);data['preview']=provider!='netlify';data['endpoint']='';data['nonce']='';data.update({'bookingProvider':provider,'formName':form_name,'formAction':'/__forms.html','policyVersion':'2026-12-08.2','hotline':'0919 003 169'});return 'var HJ = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e')+';'
+  data=json.loads(m[1]);data['preview']=provider!='netlify';data['endpoint']='';data['nonce']='';data.update({'bookingProvider':provider,'formName':form_name,'formAction':'/__forms.html','policyVersion':'2026-12-08.2','hotline':'1900 3169'});return 'var HJ = '+json.dumps(data,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e')+';'
  html=re.sub(r'var HJ = (\{[^\n]+\});',config,html)
  html=re.sub(r'<script[^>]*src=[\'"][^\'"]*(?:wp-includes|wp-content/plugins)[^>]*>.*?</script>','',html,flags=re.S)
  html=re.sub(r'<link[^>]+(?:api\.w\.org|wp-json|xmlrpc|wlwmanifest|wp-sitemap)[^>]*>','',html)
