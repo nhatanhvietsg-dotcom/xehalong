@@ -13,13 +13,13 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
   await p.fill('#leadName','QA KHÔNG ĐIỀU XE');await p.fill('#leadPhone','0123456789');await p.check('#leadConsent');
   await p.locator('#leadForm button[type=submit]').click();check('Invalid mobile blocked',requests.length===0&&(await p.textContent('#formError')).includes('hợp lệ'));
   await p.fill('#leadPhone','0919003169');
-  await p.fill('#leadDate',new Date(Date.now()+86400000).toISOString().slice(0,10));await p.fill('#leadTime','10:30');
+  await p.fill('#leadDate',new Date(Date.now()+86400000).toISOString().slice(0,10));await p.selectOption('#leadTime','10:00');
   await p.fill('#leadPickup','Điểm đón kiểm thử, không điều xe');await p.fill('#leadDropoff','Điểm trả kiểm thử, không điều xe');await p.fill('#leadNotes','Kiểm thử hệ thống đặt vé; không phải yêu cầu di chuyển thật.');
   await p.locator('#leadForm button[type=submit]').click();await p.locator('#formError').filter({hasText:'Chưa gửi được'}).waitFor();
   check('503 never shows false success',await p.locator('#leadSuccess').isHidden());check('Failed request preserves fields',await p.inputValue('#leadPickup')==='Điểm đón kiểm thử, không điều xe');
   const data=new URLSearchParams(requests[0].body);check('URL encoded request',requests[0].headers['content-type']==='application/x-www-form-urlencoded');
   check('Correct form identity',data.get('form-name')==='ha-long-star-booking');
-  check('All journey fields sent',data.get('time')==='10:30'&&data.get('phone')==='0919003169'&&data.get('pickup').includes('Điểm đón')&&data.get('dropoff').includes('Điểm trả')&&data.get('consent')==='Đã đồng ý');
+  check('All journey fields sent',data.get('time')==='10:00'&&data.get('phone')==='0919003169'&&data.get('pickup').includes('Điểm đón')&&data.get('dropoff').includes('Điểm trả')&&data.get('consent')==='Đã đồng ý');
   check('Reference and policy included',/^HS-[A-F0-9]{12}$/.test(data.get('reference'))&&data.get('policy_version')==='2026-12-08.2');
   const schema=fs.readFileSync('tools/netlify-forms.html','utf8');check('Payload fields are registered',[...data.keys()].every(k=>schema.includes(`name="${k}"`)));
   mode='network';await p.locator('#leadForm button[type=submit]').click();await p.locator('#formError').filter({hasText:'Không kết nối được'}).waitFor();check('Network failure preserves form',await p.locator('#leadSuccess').isHidden()&&await p.inputValue('#leadName')==='QA KHÔNG ĐIỀU XE');
