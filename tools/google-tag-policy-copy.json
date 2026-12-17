@@ -1,0 +1,4 @@
+{
+  "Mã website hiện chưa tích hợp Google Analytics, Google Ads conversion tag hoặc công cụ tái tiếp thị.": "Website đã tích hợp Google Tag Manager để quản lý các thẻ đo lường và quảng cáo. Các thẻ hoạt động phụ thuộc vào cấu hình được xuất bản trong Google Tag Manager; dữ liệu kỹ thuật có thể được xử lý bởi Google khi tải công cụ này.",
+  "Mã website hiện chưa cài Google Analytics, Google Ads conversion tag, Meta Pixel hoặc công cụ tái tiếp thị.": "Website đã tích hợp Google Tag Manager (GTM-N32PH8CZ) của Google để quản lý các thẻ đo lường và quảng cáo. Công cụ được tải từ máy chủ Google; các thẻ và cookie phát sinh phụ thuộc vào cấu hình được xuất bản trong Google Tag Manager."
+}
