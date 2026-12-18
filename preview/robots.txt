@@ -1,10 +1,5 @@
-User-agent: AdsBot-Google
-Disallow: /__forms.html
-Allow: /
-
-User-agent: AdsBot-Google-Mobile
-Disallow: /__forms.html
-Allow: /
-
 User-agent: *
-Disallow: /
+Disallow: /__forms.html
+Allow: /
+
+Sitemap: https://datxehalong.com/sitemap.xml

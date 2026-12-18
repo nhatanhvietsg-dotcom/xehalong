@@ -44,4 +44,6 @@ uploads=root/'wordpress/wp-content/uploads'
 if uploads.exists():shutil.copytree(uploads,out/'wp-content/uploads',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.php','*.log','*.sql'))
 (out/'robots.txt').write_text('User-agent: AdsBot-Google\nDisallow: /__forms.html\nAllow: /\n\nUser-agent: AdsBot-Google-Mobile\nDisallow: /__forms.html\nAllow: /\n\nUser-agent: *\nDisallow: /\n')
 (out/'_headers').write_text('/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Content-Security-Policy: default-src \'self\'; img-src \'self\' data:; style-src \'self\' \'unsafe-inline\'; script-src \'self\' \'unsafe-inline\' blob: https://www.googletagmanager.com; connect-src \'self\' https://www.googletagmanager.com; font-src \'self\'; frame-ancestors \'none\'\n')
+from search_indexing import enable_search_indexing
+enable_search_indexing(out,public)
 print('Exported',len(paths),'public pages; booking provider: '+provider+'. No WordPress API credentials or customer data.')
