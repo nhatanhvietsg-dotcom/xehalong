@@ -3,6 +3,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 if(HJ.preview||HJ.bookingProvider==='netlify')HJ.today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const routes=HJ.routes || []; let selected=0, returnFocus=null, activeDialog=null, pending=false, requestId=crypto.randomUUID();
+const archivedRequests=new Set();
 const field=(key)=>$('#lead'+key);
 function setValue(key,value){if(field(key)&&value!==undefined)field(key).value=String(value);}
 const defaultRoute=routes[0]||{from:'Hà Nội',to:'Hạ Long'};
@@ -52,8 +53,16 @@ $('#leadForm')?.addEventListener('submit',async e=>{
   if(payload.website)throw new Error('Không thể tiếp nhận yêu cầu.');
   const reference='HS-'+requestId.replaceAll('-','').slice(0,12).toUpperCase();
   const body=new URLSearchParams({...payload,phone:normalizedPhone,consent:'Đã đồng ý',reference,'form-name':HJ.formName,subject:'Hạ Long Star - Yêu cầu đặt vé mới (%{submissionId})',policy_version:HJ.policyVersion||'2026-12-08'});
-  const response=await fetch(HJ.formAction,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
-  if(!response.ok)throw new Error('Chưa gửi được yêu cầu. Thông tin vẫn được giữ, vui lòng thử lại hoặc gọi '+(HJ.hotline||'1900 3169')+'.');
+  if(!archivedRequests.has(requestId)){
+   const response=await fetch(HJ.formAction,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+   if(!response.ok)throw new Error('Chưa gửi được yêu cầu. Thông tin vẫn được giữ, vui lòng thử lại hoặc gọi '+(HJ.hotline||'1900 3169')+'.');
+   archivedRequests.add(requestId);
+  }
+  if(HJ.emailEndpoint){
+   const delivery=await fetch(HJ.emailEndpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,phone:normalizedPhone})});
+   const result=await delivery.json();
+   if(!delivery.ok||!result.received||!result.email_sent||result.reference!==reference)throw new Error(result.message||'Chưa xác nhận gửi email thông báo. Thông tin vẫn được giữ, vui lòng thử lại.');
+  }
   summary='Đã gửi yêu cầu. Mã tham chiếu: '+reference+'. Nhân viên sẽ liên hệ xác nhận lịch xe, giá và điểm đón trả. Vui lòng giữ mã này khi cần hỗ trợ.';
  }else{
   const response=await fetch(HJ.endpoint,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-HJ-Nonce':HJ.nonce},body:JSON.stringify(payload)});const data=await response.json();if(!response.ok||!data.received||!data.code)throw new Error(data.message||'Chưa lưu được yêu cầu. Vui lòng thử lại.');

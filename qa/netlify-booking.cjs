@@ -3,10 +3,15 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
  const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
  const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}),results=[];
  const check=(name,ok)=>{results.push({name,ok});assert(ok,name)};
- let mode='fail',requests=[];
+ let mode='fail',emailMode='fail',requests=[],emailRequests=[];
  await p.route('**/__forms.html',async route=>{requests.push({headers:route.request().headers(),body:route.request().postData()});if(mode==='network')return route.abort();return route.fulfill({status:mode==='fail'?503:200,contentType:'text/html',body:'Accepted'});});
+ await p.route('**/.netlify/functions/booking-email',async route=>{
+  const payload=route.request().postDataJSON();emailRequests.push(payload);
+  const reference='HS-'+payload.request_id.replaceAll('-','').slice(0,12).toUpperCase();
+  return route.fulfill({status:emailMode==='fail'?503:200,contentType:'application/json',body:JSON.stringify(emailMode==='fail'?{message:'Chưa gửi được email thông báo.'}:{received:true,email_sent:true,reference})});
+ });
  try{
-  await p.goto('http://127.0.0.1:3002/dat-ve/');
+  await p.goto('http://127.0.0.1:3003/dat-ve/');
   check('Netlify provider enabled',await p.evaluate(()=>HJ.bookingProvider==='netlify'&&!HJ.preview&&!HJ.endpoint&&!HJ.nonce));
   check('Real form action',await p.locator('#leadForm').getAttribute('action')==='/__forms.html');
   check('No obsolete preview banner',await p.locator('.demo-note').count()===0);
@@ -23,12 +28,19 @@ const {chromium}=require('playwright'),assert=require('assert'),fs=require('fs')
   check('Reference and policy included',/^HS-[A-F0-9]{12}$/.test(data.get('reference'))&&data.get('policy_version')==='2026-12-08.2');
   const schema=fs.readFileSync('tools/netlify-forms.html','utf8');check('Payload fields are registered',[...data.keys()].every(k=>schema.includes(`name="${k}"`)));
   mode='network';await p.locator('#leadForm button[type=submit]').click();await p.locator('#formError').filter({hasText:'Không kết nối được'}).waitFor();check('Network failure preserves form',await p.locator('#leadSuccess').isHidden()&&await p.inputValue('#leadName')==='QA KHÔNG ĐIỀU XE');
-  mode='ok';await p.locator('#leadForm button[type=submit]').click();await p.locator('#leadSuccess').waitFor({state:'visible'});
+  mode='ok';await p.locator('#leadForm button[type=submit]').click();await p.locator('#formError').filter({hasText:'Chưa gửi được email'}).waitFor();
+  check('SMTP failure never shows false success',await p.locator('#leadSuccess').isHidden());
+  check('SMTP failure preserves customer fields',await p.inputValue('#leadPickup')==='Điểm đón kiểm thử, không điều xe');
+  const archivedCount=requests.length;
+  emailMode='ok';await p.locator('#leadForm button[type=submit]').click();await p.locator('#leadSuccess').waitFor({state:'visible'});
+  check('SMTP retry does not duplicate form archive',requests.length===archivedCount);
+  check('SMTP retry keeps same request id',emailRequests[0].request_id===emailRequests[1].request_id);
+
   check('HTTP success acknowledged as request',/Mã tham chiếu: HS-/.test(await p.textContent('#successSummary')));
   check('Never claims a confirmed ticket',(await p.textContent('#leadSuccess')).includes('Đây chưa phải vé được xác nhận'));
   check('Retry retains request reference',new URLSearchParams(requests[2].body).get('reference')===data.get('reference'));
   await p.screenshot({path:'qa/netlify-booking/success-mobile.png'});
-  await p.goto('http://127.0.0.1:3002/chinh-sach-bao-mat/');check('Privacy describes Netlify processing',(await p.locator('main').innerText()).includes('Netlify Forms')&&!(await p.locator('main').innerText()).includes('Bản dự thảo'));
+  await p.goto('http://127.0.0.1:3003/chinh-sach-bao-mat/');check('Privacy describes Netlify processing',(await p.locator('main').innerText()).includes('Netlify Forms')&&!(await p.locator('main').innerText()).includes('Bản dự thảo'));
   console.log(results.length+' Netlify booking checks passed');
  }finally{fs.writeFileSync('qa/netlify-booking/results.json',JSON.stringify(results,null,2));await b.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

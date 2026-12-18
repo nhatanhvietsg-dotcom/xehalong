@@ -48,6 +48,22 @@
     "ok": true
   },
   {
+    "name": "SMTP failure never shows false success",
+    "ok": true
+  },
+  {
+    "name": "SMTP failure preserves customer fields",
+    "ok": true
+  },
+  {
+    "name": "SMTP retry does not duplicate form archive",
+    "ok": true
+  },
+  {
+    "name": "SMTP retry keeps same request id",
+    "ok": true
+  },
+  {
     "name": "HTTP success acknowledged as request",
     "ok": true
   },
