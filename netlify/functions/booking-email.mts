@@ -1,7 +1,7 @@
 import type { Context, Config } from '@netlify/functions';
 import nodemailer from 'nodemailer';
 import { getStore } from '@netlify/blobs';
-import { validateBooking, bookingMessage, InvalidBooking, recipient } from '../lib/booking-mail.mts';
+import { validateBooking, bookingMessage, InvalidBooking, recipient, recipients } from '../lib/booking-mail.mts';
 
 const json=(data: object,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow'}});
 const defaults={
@@ -25,24 +25,35 @@ export async function handleBookingEmail(req: Request, context: Context, deps=de
  const scope=context.deploy.context==='production'?'production':context.deploy.id;
  let cache:ReturnType<typeof defaults.store>|undefined;
  let claimed=false,sent=false;
+ let accepted:string[]=[];
  try {
   cache=deps.store('booking-email-'+scope);
-  const old=await cache.get(data.request_id,{type:'json'}) as {status:string,digest:string}|null;
-  if(old){if(old.digest!==digest)return json({message:'Thông tin yêu cầu đã thay đổi. Vui lòng tạo yêu cầu mới.'},409);if(old.status==='sent')return json({received:true,email_sent:true,reference});return json({message:'Yêu cầu đang được xử lý. Vui lòng chờ trước khi gửi lại.'},409);}
-  const claim=await cache.setJSON(data.request_id,{status:'sending',digest,created_at:new Date().toISOString()},{onlyIfNew:true});
+  const cached=await cache.getWithMetadata(data.request_id,{type:'json'});
+  const old=cached?.data as {status:string,digest:string,accepted?:string[]}|undefined;
+  if(old){
+   if(old.digest!==digest)return json({message:'Thông tin yêu cầu đã thay đổi. Vui lòng tạo yêu cầu mới.'},409);
+   if(old.status==='sent')return json({received:true,email_sent:true,reference});
+   if(old.status!=='partial')return json({message:'Yêu cầu đang được xử lý. Vui lòng chờ trước khi gửi lại.'},409);
+   accepted=(old.accepted||[]).filter(address=>recipients.includes(address));
+  }
+  const claim=await cache.setJSON(data.request_id,{status:'sending',digest,accepted,created_at:new Date().toISOString()},cached?{onlyIfMatch:cached.etag}:{onlyIfNew:true});
   if(!claim.modified)return json({message:'Yêu cầu đang được xử lý. Vui lòng thử lại sau.'},409);
   claimed=true;
   const transport=deps.transport({host:'smtp.gmail.com',port:465,secure:true,auth:{user,pass:pass.replace(/\s/g,'')},connectionTimeout:8000,greetingTimeout:8000,socketTimeout:15000,disableFileAccess:true,disableUrlAccess:true});
-  const info=await transport.sendMail({from:{name:'Hạ Long Star - Đặt vé',address:recipient},to:recipient,subject:`Hạ Long Star - Đặt vé mới [${reference}]`,text,messageId:`<booking-${data.request_id}@datxehalong.com>`});
-  if(!info.accepted.some((address: any)=>String(address).toLowerCase()===recipient))throw Object.assign(new Error('Recipient rejected'),{code:'ERECIPIENT'});
-  sent=true;
-  await cache.setJSON(data.request_id,{status:'sent',digest,reference,sent_at:new Date().toISOString()});
+  const info=await transport.sendMail({from:{name:'Hạ Long Star - Đặt vé',address:recipient},to:recipients.filter(address=>!accepted.includes(address)),subject:`Hạ Long Star - Đặt vé mới [${reference}]`,text,messageId:`<booking-${data.request_id}@datxehalong.com>`});
+  accepted=[...new Set([...accepted,...info.accepted.map((address:any)=>String(address).toLowerCase()).filter((address:string)=>recipients.includes(address))])];
+  sent=recipients.every(address=>accepted.includes(address));
+  await cache.setJSON(data.request_id,{status:sent?'sent':'partial',digest,reference,accepted,sent_at:new Date().toISOString()});
+  if(!sent)return json({message:'Chưa gửi đủ thông báo email. Thông tin vẫn được giữ; vui lòng thử lại hoặc gọi 1900 3169.'},503);
   return json({received:true,email_sent:true,reference});
  }catch(error:any){
   // Log only a technical code, never SMTP responses, credentials, or booking payloads.
   console.error('booking-email',String(error?.code||'DELIVERY_ERROR').slice(0,40));
   if(sent)return json({received:true,email_sent:true,reference});
-  if(claimed&&cache)try{await cache.delete(data.request_id);}catch{}
+  if(claimed&&cache)try{
+   if(accepted.length)await cache.setJSON(data.request_id,{status:'partial',digest,reference,accepted});
+   else await cache.delete(data.request_id);
+  }catch{}
   return json({message:'Yêu cầu đã gửi tới nơi lưu trữ nhưng chưa gửi được email thông báo. Thông tin vẫn được giữ; vui lòng thử lại hoặc gọi 1900 3169.'},503);
  }
 }

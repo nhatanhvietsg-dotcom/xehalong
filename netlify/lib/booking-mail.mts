@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 
 const routes = [['Hà Nội','Hạ Long'],['Hạ Long','Hà Nội'],['Sân bay Nội Bài','Hạ Long'],['Hạ Long','Sân bay Nội Bài']];
 export const recipient = 'tiencuongbose@gmail.com';
+export const recipients = [recipient, 'hoankiemhtxdientu@gmail.com'];
 export class InvalidBooking extends Error {}
 export function validateBooking(raw: any, now = new Date()) {
  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw new InvalidBooking('Thông tin không hợp lệ.');
