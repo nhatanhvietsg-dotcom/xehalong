@@ -1,7 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com; connect-src 'self' https://www.googletagmanager.com; font-src 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://www.google.com https://www.google.com.vn https://googleads.g.doubleclick.net https://ad.doubleclick.net; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob: https://www.googletagmanager.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://analytics.google.com https://stats.g.doubleclick.net https://www.google.com https://ad.doubleclick.net; font-src 'self'; frame-ancestors 'none'
 
 /__forms.html
   X-Robots-Tag: noindex, nofollow
